@@ -300,9 +300,17 @@ def gh_get(path):
     resp = requests.get(url, headers=GH_HEADERS)
     if resp.status_code == 200:
         data = resp.json()
-        content = base64.b64decode(data['content'].replace('\n','')).decode('utf-8')
+        raw = data.get('content') or ''
+        if not raw and data.get('size', 0) > 0:
+            # GitHub leaves content empty for files over 1 MB, so read the blob instead
+            blob = requests.get(f"{GITHUB_API}/repos/{GITHUB_REPO}/git/blobs/{data['sha']}", headers=GH_HEADERS)
+            blob.raise_for_status()
+            raw = blob.json()['content']
+        content = base64.b64decode(raw.replace('\n','')).decode('utf-8')
         return content, data['sha']
-    return None, None
+    if resp.status_code == 404:
+        return None, None
+    raise RuntimeError(f'Could not read {path} from GitHub: {resp.status_code}')
 
 def gh_put(path, content_bytes, sha, commit_msg):
     url = f'{GITHUB_API}/repos/{GITHUB_REPO}/contents/{path}'
@@ -335,6 +343,8 @@ def publish_to_site(html_content, title, excerpt, category, img_bytes, slug):
 
     # Append to posts.json
     posts_raw, posts_sha = gh_get('content/posts.json')
+    if posts_sha and not posts_raw:
+        raise RuntimeError('posts.json exists but came back empty. Stopping so old articles are not wiped.')
     posts = json.loads(posts_raw) if posts_raw else []
 
     existing = {p.get('slug','') for p in posts}
