@@ -1,25 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-97DJFXYEBT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-97DJFXYEBT');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Daily Market Brief Newsletter — Subscribe Free | MoneyTailors</title>
-<meta name="description" content="Subscribe to the MoneyTailors Daily Market Brief — a free daily newsletter covering Forex, Crypto, Stocks, Commodities, Tadawul, and PSX. Delivered every day at 12:00 GMT.">
+<meta name="description" content="Subscribe to the MoneyTailors Daily Market Brief — a free daily newsletter covering Forex, Crypto, Stocks, Commodities, Tadawul, and PSX. Delivered every day at 7:00 AM GMT.">
 <meta name="keywords" content="market newsletter, daily market brief, finance newsletter, trading newsletter, forex newsletter, crypto newsletter">
-<link rel="canonical" href="https://www.moneytailors.com/newsletter.html">
+<link rel="canonical" href="https://moneytailors.com/newsletter">
 <link rel="icon" type="image/png" href="images/logo-icon.png">
 <meta property="og:title" content="Daily Market Brief Newsletter — MoneyTailors">
 <meta property="og:description" content="Get daily market analysis delivered to your inbox. Free.">
-<meta property="og:image" content="https://www.moneytailors.com/images/logo-full.png">
-<meta property="og:url" content="https://www.moneytailors.com/newsletter.html">
+<meta property="og:image" content="https://moneytailors.com/images/logo-full.png">
+<meta property="og:url" content="https://moneytailors.com/newsletter">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Daily Market Brief Newsletter","description":"Free daily newsletter covering all major asset classes.","url":"https://www.moneytailors.com/newsletter.html","publisher":{"@type":"Organization","name":"MoneyTailors"}}
+{"@context":"https://schema.org","@type":"WebPage","name":"Daily Market Brief Newsletter","description":"Free daily newsletter covering all major asset classes.","url":"https://moneytailors.com/newsletter","publisher":{"@type":"Organization","name":"MoneyTailors"}}
 </script>
 <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#D4A85A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MoneyTailors">
+  <link rel="apple-touch-icon" href="images/logo-icon.png">
 </head>
 <body>
+<!-- PWA Install Bar -->
+<div id="pwa-install-bar">
+  <img src="images/logo-icon.png" alt="MoneyTailors">
+  <div class="pwa-text">
+    <strong>MoneyTailors</strong>
+    <span>Add to home screen for fast access</span>
+  </div>
+  <button class="btn-pwa" id="pwa-install-btn">Install App</button>
+  <button class="btn-pwa-close" id="pwa-install-close" aria-label="Close">&#x2715;</button>
+</div>
+<!-- iOS PWA Install Bar -->
+<div id="ios-install-bar">
+  <div class="ios-bar-top">
+    <img src="images/logo-icon.png" alt="MoneyTailors">
+    <div class="pwa-text">
+      <strong>Install MoneyTailors</strong>
+      <span>Add to your home screen for fast access</span>
+    </div>
+    <button class="ios-bar-close" id="ios-bar-close" aria-label="Close">&#x2715;</button>
+  </div>
+  <div class="ios-steps">Tap <strong>Share</strong> &#x2b06; then <strong>"Add to Home Screen"</strong> &#x2795;</div>
+</div>
 
 <div class="ticker-wrap">
   <div class="tradingview-widget-container" style="height:46px">
@@ -41,7 +72,7 @@
         {"description":"USD/SAR","proName":"FX_IDC:USDSAR"},
         {"description":"USD/PKR","proName":"FX_IDC:USDPKR"},
         {"description":"TASI","proName":"TADAWUL:TASI"},
-        {"description":"KSE-100","proName":"INDEX:KSE100"},
+        {"description":"KSE-100","proName":"PSX:KSE100"},
         {"description":"Bitcoin","proName":"BITSTAMP:BTCUSD"},
         {"description":"Ethereum","proName":"BITSTAMP:ETHUSD"},
         {"description":"Solana","proName":"CRYPTO:SOLUSD"}
@@ -102,7 +133,7 @@
     <div style="font-size:48px;margin-bottom:12px">✉</div>
     <div class="section-label">Daily Market Brief</div>
     <h1 style="font-family:var(--font-h);font-size:clamp(32px,5vw,52px);font-weight:700;color:var(--primary);line-height:1.1;letter-spacing:-1px;margin-bottom:18px">One Email.<br>Every <span style="color:var(--gold)">Market.</span> Every Day.</h1>
-    <p style="font-size:17px;color:var(--body);line-height:1.7;max-width:640px;margin:0 auto 32px">Delivered every day at 12:00 GMT — a concise digest of the major news and price moves affecting Forex, Crypto, Stocks, Commodities, Tadawul, and PSX. Sourced from BBC, Reuters, and authentic financial publications. Never fabricated.</p>
+    <p style="font-size:17px;color:var(--body);line-height:1.7;max-width:640px;margin:0 auto 32px">Delivered every day at 7:00 AM GMT — a concise digest of the major news and price moves affecting Forex, Crypto, Stocks, Commodities, Tadawul, and PSX. Sourced from BBC, MarketWatch, CNBC, and other authentic financial publications. Never fabricated.</p>
     <div style="display:flex;gap:32px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;font-size:14px;color:var(--body)">
       <div><span style="color:var(--green)">✓</span> Free forever</div>
       <div><span style="color:var(--green)">✓</span> Unsubscribe anytime</div>
@@ -237,55 +268,69 @@
 <script src="js/main.js"></script>
 <script src="js/news-ticker.js"></script>
 <script>
-// Newsletter form submission
-// Uses Web3Forms as a free relay to your Brevo list — the agent will sync subscribers via Brevo API
-// Alternatively, you can connect this form directly to Brevo's hosted form endpoint (see DEPLOYMENT_GUIDE.md)
+// Newsletter form — submits to our Cloudflare Brevo Worker which adds the contact
+// to the Brevo "Daily Brief Subscribers" list. The Brevo API key is held inside
+// the Worker so it's never exposed in the browser.
+const BREVO_WORKER_URL = 'https://moneytailors-brevo.ashoukt2001.workers.dev';
+
 document.getElementById('newsletter-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const btn = e.target.querySelector('button[type="submit"]');
   const msg = document.getElementById('nl-msg');
   btn.textContent = 'Subscribing...'; btn.disabled = true;
 
-  // Method 1: Submit via Web3Forms (collects to your inbox, you import to Brevo)
-  // Method 2 (preferred): Connect to Brevo via their public form endpoint
-  // Replace BREVO_FORM_URL with your Brevo form URL (see DEPLOYMENT_GUIDE.md)
-  const BREVO_FORM_URL = 'YOUR_BREVO_FORM_URL';
-  const fd = new FormData();
-  fd.append('EMAIL', document.getElementById('nl-email').value);
-  fd.append('NAME', document.getElementById('nl-name').value);
-  fd.append('INTEREST', document.getElementById('nl-interest').value);
+  const payload = {
+    email:    document.getElementById('nl-email').value.trim(),
+    name:     document.getElementById('nl-name').value.trim(),
+    interest: document.getElementById('nl-interest').value.trim(),
+  };
 
   try {
-    let success = false;
-    if (BREVO_FORM_URL.startsWith('http')) {
-      // Brevo path
-      const res = await fetch(BREVO_FORM_URL, { method:'POST', mode:'no-cors', body: fd });
-      success = true; // no-cors makes response opaque; assume success
-    } else {
-      // Web3Forms fallback
-      const wf = new FormData();
-      wf.append('access_key', 'b51b18e2-1aa5-416d-9d17-2bfaeabda7ee');
-      wf.append('subject', 'New Newsletter Subscription — MoneyTailors');
-      wf.append('email', document.getElementById('nl-email').value);
-      wf.append('name', document.getElementById('nl-name').value);
-      wf.append('interest', document.getElementById('nl-interest').value);
-      const res = await fetch('https://api.web3forms.com/submit', { method:'POST', body: wf });
-      const data = await res.json();
-      success = data.success;
-    }
+    const res = await fetch(BREVO_WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({ success: false }));
 
     msg.style.display = 'block';
-    if (success) {
-      msg.style.background = 'rgba(0,229,122,0.1)'; msg.style.color = 'var(--green)'; msg.style.border = '1px solid rgba(0,229,122,0.3)';
-      msg.innerHTML = '✓ Subscribed! Check your inbox to confirm — your first Daily Brief arrives at 12:00 GMT tomorrow.';
+    if (data.success) {
+      // Fire GA4 conversion event only on confirmed Brevo acceptance
+      if (typeof gtag === 'function') {
+        gtag('event', 'newsletter_subscribe', {
+          method: 'brevo',
+          interest: payload.interest || 'unspecified',
+          new_subscriber: data.note !== 'already subscribed'
+        });
+      }
+      msg.style.background = 'rgba(0,229,122,0.1)';
+      msg.style.color = 'var(--green)';
+      msg.style.border = '1px solid rgba(0,229,122,0.3)';
+      msg.innerHTML = data.note === 'already subscribed'
+        ? '✓ You are already subscribed. The next Daily Brief arrives at 7:00 AM GMT.'
+        : '✓ Subscribed! Your first Daily Brief arrives at 7:00 AM GMT tomorrow.';
       e.target.reset();
-    } else { throw new Error(); }
-  } catch {
-    msg.style.display = 'block'; msg.style.background = 'rgba(255,59,92,0.1)'; msg.style.color = 'var(--red)'; msg.style.border = '1px solid rgba(255,59,92,0.3)';
-    msg.textContent = 'Could not complete. Please try again or contact us.';
+    } else {
+      throw new Error(data.error || 'subscribe failed');
+    }
+  } catch (err) {
+    msg.style.display = 'block';
+    msg.style.background = 'rgba(255,59,92,0.1)';
+    msg.style.color = 'var(--red)';
+    msg.style.border = '1px solid rgba(255,59,92,0.3)';
+    msg.textContent = 'Could not complete the subscription. Please try again in a moment.';
   }
-  btn.textContent = 'Subscribe to Daily Brief'; btn.disabled = false;
+
+  btn.textContent = 'Subscribe to Daily Brief';
+  btn.disabled = false;
 });
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(e => console.warn('SW:', e));
+  });
+}
 </script>
 </body>
 </html>

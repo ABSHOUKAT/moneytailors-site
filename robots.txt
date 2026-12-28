@@ -6,4 +6,36 @@ Disallow: /login.html
 Disallow: /signup.html
 Disallow: /portfolio.html
 
-Sitemap: https://www.moneytailors.com/sitemap.xml
+# Search engine crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI search and citation crawlers — all allowed
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+Sitemap: https://moneytailors.com/sitemap.xml

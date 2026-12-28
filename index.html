@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-97DJFXYEBT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-97DJFXYEBT');</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MoneyTailors — Crafting Financial Prosperity | Markets, Tools, Daily Brief</title>
   <meta name="description" content="Crafting Financial Prosperity — live markets, 7 free trading calculators, portfolio tracker, economic indicators, daily market brief newsletter, and trading signals for Forex, Crypto, Stocks, Tadawul, and PSX.">
   <meta name="keywords" content="trading, investing, PSX, Tadawul, forex, market analysis, GCC stocks, financial tools, KSE-100">
   <meta name="author" content="MoneyTailors">
-  <link rel="canonical" href="https://www.moneytailors.com/">
+  <link rel="canonical" href="https://moneytailors.com/">
   <meta property="og:title" content="MoneyTailors — Trade Smart. Invest Smarter.">
   <meta property="og:description" content="Market analysis, trading calculators, and investment insights for GCC and global markets.">
-  <meta property="og:url" content="https://www.moneytailors.com/">
+  <meta property="og:url" content="https://moneytailors.com/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
@@ -18,15 +21,59 @@
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "MoneyTailors",
-    "url": "https://www.moneytailors.com",
+    "url": "https://moneytailors.com",
     "description": "Finance media brand delivering trading analysis, market tools, and investment insights for GCC and global markets.",
     "sameAs": ["https://www.youtube.com/@MoneyTailors"]
   }
   </script>
   <link rel="icon" type="image/png" href="images/logo-icon.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#D4A85A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MoneyTailors">
+  <link rel="apple-touch-icon" href="images/logo-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "MoneyTailors",
+  "url": "https://moneytailors.com",
+  "description": "Free live market data, trading calculators, portfolio tracker, and daily market brief for GCC and Pakistan investors.",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://moneytailors.com/insights?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+  <!-- REPLACE THE CONTENT VALUE BELOW WITH YOUR GOOGLE VERIFICATION CODE -->
+  <meta name="google-site-verification" content="PASTE_YOUR_CODE_HERE">
 </head>
 <body>
+<!-- PWA Install Bar -->
+<div id="pwa-install-bar">
+  <img src="images/logo-icon.png" alt="MoneyTailors">
+  <div class="pwa-text">
+    <strong>MoneyTailors</strong>
+    <span>Add to home screen for fast access</span>
+  </div>
+<!-- iOS PWA Install Bar -->
+<div id="ios-install-bar">
+  <div class="ios-bar-top">
+    <img src="images/logo-icon.png" alt="MoneyTailors">
+    <div class="pwa-text">
+      <strong>Install MoneyTailors</strong>
+      <span>Add to your home screen for fast access</span>
+    </div>
+    <button class="ios-bar-close" id="ios-bar-close" aria-label="Close">&#x2715;</button>
+  </div>
+  <div class="ios-steps">Tap <strong>Share</strong> &#x2b06; then <strong>"Add to Home Screen"</strong> &#x2795;</div>
+</div>
+  <button class="btn-pwa" id="pwa-install-btn">Install App</button>
+  <button class="btn-pwa-close" id="pwa-install-close" aria-label="Close">&#x2715;</button>
+</div>
 
 <!-- Ticker Tape -->
 <div class="ticker-wrap">
@@ -49,7 +96,7 @@
         {"description":"USD/SAR","proName":"FX_IDC:USDSAR"},
         {"description":"USD/PKR","proName":"FX_IDC:USDPKR"},
         {"description":"TASI","proName":"TADAWUL:TASI"},
-        {"description":"KSE-100","proName":"INDEX:KSE100"},
+        {"description":"KSE-100","proName":"PSX:KSE100"},
         {"description":"Bitcoin","proName":"BITSTAMP:BTCUSD"},
         {"description":"Ethereum","proName":"BITSTAMP:ETHUSD"},
         {"description":"Solana","proName":"CRYPTO:SOLUSD"}
@@ -194,7 +241,8 @@
       <a href="insights.html" class="btn btn-outline" style="flex-shrink:0">View All</a>
     </div>
     <div class="grid-3 fade-up" id="home-posts">
-      <div class="spinner"></div>
+      <!-- ARTICLES:START -->
+<!-- ARTICLES:END -->
     </div>
   </div>
 </section>
@@ -222,7 +270,7 @@
               {"s":"FOREXCOM:SPXUSD","d":"S&P 500"},
               {"s":"FOREXCOM:NSXUSD","d":"Nasdaq 100"},
               {"s":"TADAWUL:TASI","d":"Tadawul"},
-              {"s":"INDEX:KSE100","d":"PSX KSE-100"}
+              {"s":"PSX:KSE100","d":"PSX KSE-100"}
             ]},
             {"title":"Forex","symbols":[
               {"s":"FX:EURUSD"},{"s":"FX:GBPUSD"},{"s":"FX:USDJPY"},
@@ -307,6 +355,25 @@
 </section>
 
 <!-- Footer -->
+
+<!-- SEO Content Block -->
+<div class="page-wrap section">
+  <div class="seo-content">
+    <h2>Live Financial Markets for GCC and Pakistan Investors</h2>
+    <p>MoneyTailors delivers real-time market data across six asset classes: Forex currency pairs, cryptocurrency, global stocks, Tadawul (Saudi Stock Exchange), PSX (Pakistan Stock Exchange), and commodities including gold, silver, and crude oil. All data is free and updates continuously during trading hours.</p>
+
+    <h2>Free Professional Trading Calculators</h2>
+    <p>Seven trading calculators built for active traders: Forex pip value, universal lot size for any asset class, position size with risk management, compound return, SIP investment growth, EMI loan repayment, PSX Zakat, and the FIRE retirement planner with SAR, PKR, and AED support. No account needed.</p>
+
+    <h2>Daily Market Brief</h2>
+    <p>Every morning at 07:00 UTC, the MoneyTailors Daily Brief compiles market-moving news from 13 financial RSS sources covering global markets, GCC economic developments, and PSX updates. Subscribe free to receive it by email.</p>
+
+    <h2>Who MoneyTailors Is Built For</h2>
+    <p>The platform serves retail traders and investors based in Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, and Pakistan. It is especially useful for Pakistani expatriates in GCC countries who need to track both home-market (PSX) and resident-market (Tadawul, UAE) investments in one place alongside Forex and crypto exposure.</p>
+  </div>
+</div>
+<!-- End SEO Content Block -->
+
 <footer class="footer">
   <div class="footer-grid">
     <div>
@@ -363,7 +430,13 @@
 
 <script src="js/main.js"></script>
 <script src="js/blog.js"></script>
-<script>loadInsights('home-posts', 3);</script>
 <script src="js/news-ticker.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(e => console.warn('SW:', e));
+  });
+}
+</script>
 </body>
 </html>

@@ -1,16 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-97DJFXYEBT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-97DJFXYEBT');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sign In — MoneyTailors Portfolio</title>
 <meta name="description" content="Sign in to your MoneyTailors portfolio tracker.">
-<link rel="canonical" href="https://www.moneytailors.com/login.html">
+<link rel="canonical" href="https://moneytailors.com/login">
 <link rel="icon" type="image/png" href="images/logo-icon.png">
 <meta name="robots" content="noindex,follow">
 <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#D4A85A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MoneyTailors">
+  <link rel="apple-touch-icon" href="images/logo-icon.png">
 </head>
 <body>
+<!-- PWA Install Bar -->
+<div id="pwa-install-bar">
+  <img src="images/logo-icon.png" alt="MoneyTailors">
+  <div class="pwa-text">
+    <strong>MoneyTailors</strong>
+    <span>Add to home screen for fast access</span>
+  </div>
+<!-- iOS PWA Install Bar -->
+<div id="ios-install-bar">
+  <div class="ios-bar-top">
+    <img src="images/logo-icon.png" alt="MoneyTailors">
+    <div class="pwa-text">
+      <strong>Install MoneyTailors</strong>
+      <span>Add to your home screen for fast access</span>
+    </div>
+    <button class="ios-bar-close" id="ios-bar-close" aria-label="Close">&#x2715;</button>
+  </div>
+  <div class="ios-steps">Tap <strong>Share</strong> &#x2b06; then <strong>"Add to Home Screen"</strong> &#x2795;</div>
+</div>
+  <button class="btn-pwa" id="pwa-install-btn">Install App</button>
+  <button class="btn-pwa-close" id="pwa-install-close" aria-label="Close">&#x2715;</button>
+</div>
 
 <nav class="site-nav">
   <div class="nav-inner">
@@ -129,7 +160,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/main.js"></script>
-<script src="js/portfolio.js"></script>
+<script src="js/portfolio-app.js"></script>
 <script>
 window.addEventListener('load', () => { initSupabase(); });
 
@@ -153,6 +184,13 @@ document.getElementById('login-form').addEventListener('submit', async (e) => {
     setTimeout(() => { window.location.href = 'portfolio.html'; }, 800);
   }
 });
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(e => console.warn('SW:', e));
+  });
+}
 </script>
 </body>
 </html>

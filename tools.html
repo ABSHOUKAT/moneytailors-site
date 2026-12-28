@@ -1,17 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-97DJFXYEBT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-97DJFXYEBT');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Trading Calculators — Forex, Lot Size, Position Risk, Zakat | MoneyTailors</title>
 <meta name="description" content="Seven free professional trading calculators: Forex pip value, lot size for any asset, position size with risk management, compound returns, SIP growth, loan EMI, and PSX Zakat calculator.">
 <meta name="keywords" content="forex pip calculator, lot size calculator, position size calculator, risk reward calculator, PSX zakat calculator, SIP calculator, EMI calculator, compound interest">
-<link rel="canonical" href="https://www.moneytailors.com/tools.html">
+<link rel="canonical" href="https://moneytailors.com/tools">
 <link rel="icon" type="image/png" href="images/logo-icon.png">
 <meta property="og:title" content="Free Trading Calculators — MoneyTailors">
 <meta property="og:description" content="Seven free professional trading and investment calculators. No login required.">
-<meta property="og:image" content="https://www.moneytailors.com/images/logo-full.png">
-<meta property="og:url" content="https://www.moneytailors.com/tools.html">
+<meta property="og:image" content="https://moneytailors.com/images/logo-full.png">
+<meta property="og:url" content="https://moneytailors.com/tools">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
@@ -23,12 +26,72 @@
   "operatingSystem":"Web",
   "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
   "description":"Seven free trading calculators: Forex pip value, lot size, position size, compound returns, SIP, loan EMI, and PSX Zakat.",
-  "publisher":{"@type":"Organization","name":"MoneyTailors","url":"https://www.moneytailors.com"}
+  "publisher":{"@type":"Organization","name":"MoneyTailors","url":"https://moneytailors.com"}
 }
 </script>
 <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#D4A85A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MoneyTailors">
+  <link rel="apple-touch-icon" href="images/logo-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are these trading calculators free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All seven calculators on MoneyTailors are completely free with no account required. They work directly in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What currencies does the FIRE calculator support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The FIRE calculator supports USD, SAR (Saudi Riyal), PKR (Pakistani Rupee), and AED (UAE Dirham) with live exchange rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is lot size calculated in Forex?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lot size is calculated by dividing your risk amount by the pip value multiplied by your stop loss in pips. Formula: Lot Size = (Account Balance x Risk%) / (Stop Loss Pips x Pip Value)."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
+<!-- PWA Install Bar -->
+<div id="pwa-install-bar">
+  <img src="images/logo-icon.png" alt="MoneyTailors">
+  <div class="pwa-text">
+    <strong>MoneyTailors</strong>
+    <span>Add to home screen for fast access</span>
+  </div>
+  <button class="btn-pwa" id="pwa-install-btn">Install App</button>
+  <button class="btn-pwa-close" id="pwa-install-close" aria-label="Close">&#x2715;</button>
+</div>
+<!-- iOS PWA Install Bar -->
+<div id="ios-install-bar">
+  <div class="ios-bar-top">
+    <img src="images/logo-icon.png" alt="MoneyTailors">
+    <div class="pwa-text">
+      <strong>Install MoneyTailors</strong>
+      <span>Add to your home screen for fast access</span>
+    </div>
+    <button class="ios-bar-close" id="ios-bar-close" aria-label="Close">&#x2715;</button>
+  </div>
+  <div class="ios-steps">Tap <strong>Share</strong> &#x2b06; then <strong>"Add to Home Screen"</strong> &#x2795;</div>
+</div>
 
 <div class="ticker-wrap">
   <div class="tradingview-widget-container" style="height:46px">
@@ -50,7 +113,7 @@
         {"description":"USD/SAR","proName":"FX_IDC:USDSAR"},
         {"description":"USD/PKR","proName":"FX_IDC:USDPKR"},
         {"description":"TASI","proName":"TADAWUL:TASI"},
-        {"description":"KSE-100","proName":"INDEX:KSE100"},
+        {"description":"KSE-100","proName":"PSX:KSE100"},
         {"description":"Bitcoin","proName":"BITSTAMP:BTCUSD"},
         {"description":"Ethereum","proName":"BITSTAMP:ETHUSD"},
         {"description":"Solana","proName":"CRYPTO:SOLUSD"}
@@ -127,6 +190,7 @@
     <button class="calc-tab" data-calc="sip">SIP Growth</button>
     <button class="calc-tab" data-calc="emi">Loan / EMI</button>
     <button class="calc-tab" data-calc="zakat">PSX Zakat</button>
+    <button class="calc-tab" data-calc="fire">🔥 FIRE Planner</button>
   </div>
 
   <!-- ============================================================
@@ -487,9 +551,235 @@
         <p style="font-size:13px;color:var(--body);line-height:1.75">Zakat is due at <strong style="color:var(--gold)">2.5%</strong> on net zakatable assets held above Nisab for one lunar year. Most scholars use the market value method for stocks. This calculator uses the silver nisab (more conservative).</p>
       </div>
     </div>
+
+  </div><!-- /calc-zakat -->
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- FIRE CALCULATOR PANEL                          -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="calc-panel" id="calc-fire">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+      <h2 style="font-family:var(--font-h);font-size:20px;font-weight:700;color:var(--primary);margin:0">🔥 FIRE Planner — Financial Independence, Retire Early</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <label class="form-label" style="margin:0;white-space:nowrap">Currency</label>
+        <select id="fire-currency" class="form-select" style="width:auto;min-width:130px">
+          <option value="USD">$ USD — US Dollar</option>
+          <option value="SAR">SAR — Saudi Riyal</option>
+          <option value="PKR">PKR — Pakistani Rupee</option>
+          <option value="AED">AED — UAE Dirham</option>
+        </select>
+        <span id="fire-rate-badge" style="font-family:var(--font-m);font-size:10px;color:var(--body);background:var(--raised);padding:3px 8px;border-radius:4px">Loading rates...</span>
+      </div>
+    </div>
+
+    <div class="fire-grid">
+
+      <!-- LEFT COLUMN: Core Inputs -->
+      <div>
+        <!-- Section 1: Age & Timeline -->
+        <div class="fire-section-title">Age &amp; Timeline</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Current Age</label>
+            <input type="number" id="fire-current-age" class="form-input" value="35" min="18" max="70">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Target Retirement Age</label>
+            <input type="number" id="fire-retire-age" class="form-input" value="55" min="25" max="80">
+          </div>
+        </div>
+
+        <!-- Section 2: Income & Savings -->
+        <div class="fire-section-title">Annual Income &amp; Savings (USD)</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Annual Household Income</label>
+            <input type="number" id="fire-income" class="form-input" value="60000" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Annual Expenses (total)</label>
+            <input type="number" id="fire-expenses" class="form-input" value="40000" min="0">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Annual Savings</label>
+            <input type="number" id="fire-savings" class="form-input" value="20000" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Savings Growth Rate (%/yr)</label>
+            <input type="number" id="fire-savings-growth" class="form-input" value="0.5" min="0" max="20" step="0.1">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Current Investment Portfolio (USD)</label>
+          <input type="number" id="fire-portfolio" class="form-input" value="100000" min="0">
+        </div>
+
+        <!-- Section 3: Retirement Settings -->
+        <div class="fire-section-title">Retirement Settings</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Withdrawal Rate (%)</label>
+            <input type="number" id="fire-withdrawal" class="form-input" value="3.3" min="1" max="10" step="0.1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Retirement Expense Ratio (%)</label>
+            <input type="number" id="fire-expense-ratio" class="form-input" value="80" min="50" max="150" step="5">
+          </div>
+        </div>
+        <div class="fire-section-title">Optional Inputs</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Other Income in Retirement</label>
+            <input type="number" id="fire-other-income" class="form-input" value="0" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Cash from Downsizing Home</label>
+            <input type="number" id="fire-downsize" class="form-input" value="0" min="0">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Extra Annual Medical Expenses in Retirement</label>
+          <input type="number" id="fire-medical" class="form-input" value="0" min="0">
+        </div>
+
+        <button onclick="calcFIRE()" class="btn btn-primary" style="width:100%;margin-top:4px;font-size:15px;padding:14px">
+          Calculate My FIRE Number
+        </button>
+      </div>
+
+      <!-- RIGHT COLUMN: Expense Breakdown + Asset Mix -->
+      <div>
+        <!-- Monthly Expenses -->
+        <div class="fire-section-title">Monthly Expense Breakdown (USD — optional)</div>
+        <p style="font-size:12px;color:var(--body);margin-bottom:10px">Fill these in for precision. If filled, overrides the annual expenses above.</p>
+        <table class="expense-table">
+          <tr><td>Rent / Mortgage</td><td><input class="expense-input form-input" type="number" placeholder="0" min="0"></td></tr>
+          <tr><td>Utilities (electric, gas, water)</td><td><input class="expense-input form-input" type="number" placeholder="0" min="0"></td></tr>
+          <tr><td>Phone &amp; Internet</td><td><input class="expense-input form-input" type="number" placeholder="0" min="0"></td></tr>
+          <tr><td>Groceries</td><td><input class="expense-input form-input" type="number" placeholder="0" min="0"></td></tr>
+          <tr><td>Dining Out</td><td><input class="expense-input form-input" type="number" placeholder="0" min="0"></td></tr>
+          <tr><td>Transport / Fuel</td><td><input class="expense-input form-input" type="number" placeholder="0" min="0"></td></tr>
+          <tr><td>Loan / EMI Payments</td><td><input class="expense-input form-input" type="number" placeholder="0" min="0"></td></tr>
+          <tr><td>Kids Education</td><td><input class="expense-input form-input" type="number" placeholder="0" min="0"></td></tr>
+          <tr><td>Health / Insurance</td><td><input class="expense-input form-input" type="number" placeholder="0" min="0"></td></tr>
+          <tr><td>Entertainment</td><td><input class="expense-input form-input" type="number" placeholder="0" min="0"></td></tr>
+          <tr><td>Personal Care</td><td><input class="expense-input form-input" type="number" placeholder="0" min="0"></td></tr>
+          <tr><td>Charitable / Zakat</td><td><input class="expense-input form-input" type="number" placeholder="0" min="0"></td></tr>
+          <tr><td>Other</td><td><input class="expense-input form-input" type="number" placeholder="0" min="0"></td></tr>
+        </table>
+
+        <!-- Portfolio Asset Mix -->
+        <div class="fire-section-title" style="margin-top:20px">Portfolio Asset Mix (%)</div>
+        <table class="asset-mix-table">
+          <tr><td>Cash / Deposits</td><td><input id="fire-mix-cash" class="form-input" type="number" value="10" min="0" max="100"></td></tr>
+          <tr><td>Stocks / Equities</td><td><input id="fire-mix-stocks" class="form-input" type="number" value="50" min="0" max="100"></td></tr>
+          <tr><td>Bonds / Fixed Income</td><td><input id="fire-mix-bonds" class="form-input" type="number" value="40" min="0" max="100"></td></tr>
+        </table>
+        <div id="fire-mix-warn" style="display:none;font-size:12px;color:var(--amber);margin-top:6px">⚠ Mix should add up to 100%. Normalizing automatically.</div>
+        <p style="font-size:11px;color:var(--body);margin-top:8px">Real CAGR assumptions: Cash 0.1% · Stocks 5% · Bonds 2% (inflation-adjusted)</p>
+      </div>
+    </div>
+
+    <!-- ── RESULTS ── -->
+    <div id="fire-result" style="display:none;margin-top:28px">
+      <div class="fire-result-hero">
+        <div style="font-family:var(--font-m);font-size:11px;color:var(--body);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">Estimated Retirement Age</div>
+        <div class="fire-age" id="fire-result-age">—</div>
+        <div id="fire-status" class="fire-status-on"></div>
+      </div>
+
+      <div class="result-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+        <div>
+          <div class="result-item-label">FIRE Number (target portfolio)</div>
+          <div class="result-item-val" id="fire-result-target">—</div>
+        </div>
+        <div>
+          <div class="result-item-label">Current Portfolio</div>
+          <div class="result-item-val" id="fire-result-current">—</div>
+        </div>
+        <div>
+          <div class="result-item-label">Annual Retirement Expenses</div>
+          <div class="result-item-val" id="fire-result-annual-exp">—</div>
+        </div>
+        <div>
+          <div class="result-item-label">Portfolio Growth Rate</div>
+          <div class="result-item-val" id="fire-result-rate">—</div>
+        </div>
+        <div>
+          <div class="result-item-label">Safe Withdrawal Rate</div>
+          <div class="result-item-val" id="fire-result-withdrawal">—</div>
+        </div>
+        <div id="fire-shortfall-row">
+          <div class="result-item-label">Gap to FIRE Number</div>
+          <div class="result-item-val" style="color:var(--red)" id="fire-result-shortfall">—</div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="fire-chart-wrap">
+        <div style="font-family:var(--font-m);font-size:11px;color:var(--body);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px">Portfolio Growth vs FIRE Target</div>
+        <canvas id="fire-chart"></canvas>
+      </div>
+
+      <div class="disclaimer" style="margin-top:16px">
+        <strong>Disclaimer:</strong> This calculator uses simplified projections and real (inflation-adjusted) return assumptions. It is for planning purposes only and not financial advice. Actual returns vary. Consult a qualified financial advisor for personalized guidance.
+      </div>
+    </div>
   </div>
 
 </div>
+
+
+<!-- SEO Content Block -->
+<div class="page-wrap section" style="padding-top:0">
+  <div class="seo-content">
+    <h2>Free Online Trading Calculators for Forex, Stocks, and Crypto</h2>
+    <p>MoneyTailors provides seven professional-grade trading calculators at no cost, built for active traders in GCC markets, PSX, and global equities. Each calculator is designed around real trading workflows: sizing positions correctly, understanding pip values, planning investment growth, and calculating Islamic obligations on equity holdings.</p>
+
+    <h2>How to Use the Position Size Calculator</h2>
+    <p>Enter your account balance, the percentage of capital you are willing to risk on a single trade, and your stop loss in pips or points. The calculator returns the exact lot size to trade so your maximum loss stays within your defined risk limit. This is one of the most critical tools for long-term trading survival and is used by professional traders across Forex, Tadawul, and PSX.</p>
+
+    <h2>What Is a Pip in Forex Trading?</h2>
+    <p>A pip (percentage in point) is the smallest standard price move in a currency pair. For most pairs quoted to four decimal places, one pip equals 0.0001. For JPY pairs quoted to two decimal places, one pip equals 0.01. The pip value calculator on this page converts pip movements into actual profit or loss in your account currency based on your lot size.</p>
+
+    <h2>FIRE Calculator for GCC Investors</h2>
+    <p>The FIRE (Financial Independence, Retire Early) Planner calculates the target portfolio size needed to retire based on your annual expenses and a chosen safe withdrawal rate. It supports USD, SAR (Saudi Riyal), PKR (Pakistani Rupee), and AED (UAE Dirham) with live currency conversion. The calculator models portfolio growth year by year based on your asset mix across cash, equities, and bonds.</p>
+
+    <h2>PSX Zakat Calculator</h2>
+    <p>The Zakat calculator helps Pakistani investors determine their annual Zakat obligation on PSX equity holdings, cash deposits, gold, and other zakatable assets. It uses the silver nisab threshold, which is the more conservative scholarly position, and applies the 2.5% Zakat rate to net zakatable assets held above nisab for one lunar year.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <div itemscope itemtype="https://schema.org/FAQPage">
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <h3 itemprop="name">Are these trading calculators free to use?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">Yes. All seven calculators on MoneyTailors are completely free with no account required. They work directly in your browser.</p>
+        </div>
+      </div>
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <h3 itemprop="name">What currencies does the FIRE calculator support?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">The FIRE calculator supports USD, SAR (Saudi Riyal), PKR (Pakistani Rupee), and AED (UAE Dirham) with live exchange rates fetched automatically.</p>
+        </div>
+      </div>
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <h3 itemprop="name">How is lot size calculated in Forex?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">Lot size is calculated by dividing your risk amount in account currency by the pip value multiplied by your stop loss in pips. The formula is: Lot Size = (Account Balance x Risk %) / (Stop Loss in Pips x Pip Value). MoneyTailors lot size calculator does this automatically for any currency pair or asset.</p>
+        </div>
+      </div>
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <h3 itemprop="name">What is a safe withdrawal rate for retirement?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">The most widely referenced safe withdrawal rate is 4%, based on the Trinity Study using US market data. A more conservative rate of 3% to 3.5% is often used for investors in emerging markets or those planning longer retirements of 35 years or more. MoneyTailors FIRE calculator defaults to 3.3% but allows you to adjust this.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- End SEO Content Block -->
 
 <footer class="footer">
   <div class="footer-grid">
@@ -547,7 +837,9 @@
 
 <script src="js/main.js"></script>
 <script src="js/news-ticker.js"></script>
+<script src="js/chart.min.js"></script>
 <script src="js/calculators.js"></script>
+<script src="js/fire-calculator.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const hash = window.location.hash.replace('#','');
@@ -557,6 +849,13 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.calc-panel').forEach(p => { p.classList.remove('active'); if(p.id === 'calc-' + map[hash]) p.classList.add('active'); });
   }
 });
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(e => console.warn('SW:', e));
+  });
+}
 </script>
 </body>
 </html>

@@ -1,0 +1,22 @@
+{
+  "name": "MoneyTailors",
+  "short_name": "MoneyTailors",
+  "description": "Live markets, portfolio tracker, trading calculators and financial insights for GCC investors.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#070A0D",
+  "theme_color": "#D4A85A",
+  "orientation": "any",
+  "icons": [
+    { "src": "images/logo-icon.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "images/logo-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["finance", "business"],
+  "lang": "en",
+  "screenshots": [],
+  "shortcuts": [
+    { "name": "Portfolio", "url": "/portfolio.html", "description": "My Portfolio Tracker" },
+    { "name": "Calculators", "url": "/tools.html", "description": "Trading Calculators" },
+    { "name": "Markets", "url": "/markets.html", "description": "Live Markets" }
+  ]
+}

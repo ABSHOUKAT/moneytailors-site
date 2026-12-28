@@ -2,58 +2,10 @@
 
 const POSTS_URL = 'https://raw.githubusercontent.com/ABSHOUKAT/moneytailors-site/main/content/posts.json';
 
-// ---- Insight listing page ----
-async function loadInsights(containerId, limit = 0, filterCat = '') {
-  const container = document.getElementById(containerId);
-  if (!container) return;
-
-  container.innerHTML = '<div class="spinner"></div>';
-
-  try {
-    const res   = await fetch(POSTS_URL + '?v=' + Date.now());
-    const posts = await res.json();
-
-    let filtered = posts;
-    if (filterCat) filtered = posts.filter(p => p.category === filterCat);
-    if (limit > 0) filtered = filtered.slice(0, limit);
-
-    if (!filtered.length) {
-      container.innerHTML = `
-        <div class="empty-state">
-          <div class="icon">📊</div>
-          <h3>Analysis incoming</h3>
-          <p>Market insights and research will appear here soon.</p>
-        </div>`;
-      return;
-    }
-
-    container.innerHTML = filtered.map(post => buildInsightCard(post)).join('');
-
-  } catch (e) {
-    container.innerHTML = `
-      <div class="empty-state">
-        <div class="icon">📡</div>
-        <h3>Could not load posts</h3>
-        <p>Please refresh the page to try again.</p>
-      </div>`;
-  }
-}
-
-function buildInsightCard(post) {
-  const tagClass = 'tag-' + (post.category || 'analysis').toLowerCase();
-  const url      = 'post.html?slug=' + post.slug;
-  const dateStr  = formatDate(post.date);
-  return `
-    <a class="insight-card" href="${url}">
-      <div class="insight-meta">
-        <span class="tag ${tagClass}">${post.category || 'Analysis'}</span>
-        <span class="insight-date mono">${dateStr}</span>
-      </div>
-      <div class="insight-body">
-        <div class="insight-title">${escHtml(post.title)}</div>
-        <div class="insight-excerpt">${escHtml(post.excerpt || '')}</div>
-      </div>
-    </a>`;
+// Article pictures live in the GitHub repo, so point to them there
+const IMG_BASE = 'https://raw.githubusercontent.com/ABSHOUKAT/moneytailors-site/main/images/blog/';
+function fixImages(content) {
+  return content.replace(/src="\/images\/blog\//g, 'src="' + IMG_BASE);
 }
 
 // ---- Single post page ----
@@ -64,6 +16,13 @@ async function loadPost() {
   if (!wrapper || !slug) return;
 
   wrapper.innerHTML = '<div class="spinner"></div>';
+
+  // Old links (/post?slug=...) go to the article's own page once it is built
+  try {
+    const page = '/insights/' + encodeURIComponent(slug);
+    const check = await fetch(page, { method: 'HEAD' });
+    if (check.ok) { location.replace(page); return; }
+  } catch (e) { /* show the article here instead */ }
 
   try {
     const res   = await fetch(POSTS_URL + '?v=' + Date.now());
@@ -77,6 +36,17 @@ async function loadPost() {
 
     // Update page meta
     document.title = post.title + ' | MoneyTailors';
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc && post.excerpt) desc.setAttribute('content', post.excerpt);
+
+    // Tell Google the official address of this article
+    let canon = document.querySelector('link[rel="canonical"]');
+    if (!canon) {
+      canon = document.createElement('link');
+      canon.rel = 'canonical';
+      document.head.appendChild(canon);
+    }
+    canon.href = 'https://moneytailors.com/insights/' + encodeURIComponent(post.slug);
 
     const tagClass = 'tag-' + (post.category || 'analysis').toLowerCase();
     wrapper.innerHTML = `
@@ -89,7 +59,7 @@ async function loadPost() {
         <p style="font-size:16px;color:var(--body);line-height:1.7;max-width:680px">${escHtml(post.excerpt || '')}</p>
         <hr style="border:none;border-top:1px solid var(--rim);margin-top:28px">
       </div>
-      <div class="post-content" style="max-width:720px">${post.content || '<p>Full article content coming soon.</p>'}</div>
+      <div class="post-content" style="max-width:720px">${fixImages(post.content || '<p>Full article content coming soon.</p>')}</div>
       <div style="margin-top:48px;padding-top:24px;border-top:1px solid var(--rim)">
         <a href="insights.html" class="btn btn-outline">← Back to Insights</a>
       </div>`;
@@ -101,12 +71,13 @@ async function loadPost() {
 
 // ---- Category filter ----
 function initCategoryFilter() {
+  const cards = document.querySelectorAll('#insights-grid .insight-card');
   document.querySelectorAll('[data-filter]').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const cat = btn.dataset.filter;
-      loadInsights('insights-grid', 0, cat === 'all' ? '' : cat);
+      cards.forEach(c => { c.style.display = cat === 'all' || c.dataset.category === cat ? '' : 'none'; });
     });
   });
 }

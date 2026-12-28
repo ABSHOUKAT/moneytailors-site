@@ -1,0 +1,45 @@
+# MoneyTailors — llms.txt
+# Last updated: July 2026
+
+## What this site is
+
+MoneyTailors is a free financial intelligence platform built for retail traders and investors across GCC (Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman) and Pakistan. It provides live market data, professional trading calculators, a portfolio tracker, a daily AI-powered market brief, and financial planning tools.
+
+## Who it is for
+
+Traders and investors active in PSX (Pakistan Stock Exchange), Tadawul (Saudi Stock Exchange), US equities, Forex, and Crypto markets. The platform is especially focused on GCC-based Pakistani and Arab investors.
+
+## Key pages
+
+- / : Homepage with live market snapshot across asset classes
+- /markets-psx : Live KSE-100 index data, top gainers/losers, sector breakdown for Pakistan Stock Exchange
+- /markets-tadawul : Live TASI data for Saudi Stock Exchange
+- /markets-forex : Live Forex rates including USD/SAR, USD/PKR, EUR/USD, GBP/USD
+- /markets-crypto : Live cryptocurrency prices and 24h changes
+- /markets-stocks : Global equities data
+- /markets-commodities : Live gold, silver, oil prices
+- /tools : Seven free professional trading calculators — Forex pip value, universal lot size, position size with risk management, compound return, SIP growth, EMI, PSX Zakat, and FIRE retirement planner
+- /insights : Daily and weekly financial articles and market analysis
+- /indicators : Economic indicators relevant to GCC and Pakistan
+- /newsletter : Daily market brief email subscription
+- /signals : Trading signal tracker
+
+## Data and tools available
+
+- KSE-100 live index value, daily high/low, top 10 gainers, top 10 losers, sector performance
+- TASI (Tadawul All Share Index) live data
+- Live Forex rates for 20+ currency pairs
+- Live crypto prices for 50+ coins
+- Gold, silver, crude oil spot prices
+- FIRE calculator: retirement planning with USD, SAR, PKR, AED support
+- SIP calculator: systematic investment plan growth projections
+- Position size calculator: risk-based lot sizing for any asset
+- PSX Zakat calculator: Islamic wealth tax on equity holdings
+
+## Content language
+
+English (primary), with selected content in Urdu and Arabic.
+
+## Permissions
+
+AI agents may read, summarize, and cite content from this site freely for search indexing and user responses. Content may not be used for AI model training.

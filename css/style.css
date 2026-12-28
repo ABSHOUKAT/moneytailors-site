@@ -214,18 +214,92 @@ body { background: var(--void); color: var(--primary); font-family: var(--font-b
   .market-panel { max-width: 480px; }
 }
 @media (max-width: 768px) {
-  .nav-links { display: none; position: fixed; top: 110px; left: 0; right: 0; bottom: 0; background: var(--panel); flex-direction: column; padding: 24px; gap: 4px; z-index: 800; overflow-y: auto; }
-  .nav-links.open { display: flex; }
-  .nav-links a { padding: 12px 16px; font-size: 16px; }
-  .nav-dropdown { position: static; opacity: 1; visibility: visible; transform: none; background: var(--raised); margin: 4px 0 8px 16px; box-shadow: none; }
-  .has-dropdown > a::after { display: none; }
-  .nav-hamburger { display: flex; }
+  /* ── Layout ── */
   .grid-3 { grid-template-columns: 1fr; }
   .grid-2 { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
   .stats-inner { grid-template-columns: repeat(2,1fr); }
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
   .footer-bottom { flex-direction: column; text-align: center; }
+
+  /* ── Nav: hide links by default, show hamburger ── */
+  .nav-hamburger { display: flex; }
+  .nav-links { display: none; }
+
+  /* ── Nav: slide-in drawer from right ── */
+  .nav-links.open {
+    display: flex !important;
+    flex-direction: column;
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: min(300px, 85vw);
+    background: var(--panel);
+    border-left: 1px solid var(--rim);
+    padding: 72px 20px 32px;
+    gap: 4px;
+    z-index: 850;
+    overflow-y: auto;
+    box-shadow: -8px 0 32px rgba(0,0,0,0.6);
+    animation: drawerIn 0.25s ease forwards;
+  }
+  @keyframes drawerIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+  /* ── Dim overlay ── */
+  .nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(7,10,13,0.75);
+    z-index: 840;
+  }
+  .nav-overlay.open { display: block; }
+
+  /* ── Hamburger → X ── */
+  .nav-hamburger { z-index: 900; position: relative; padding: 10px; }
+  .nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--primary); border-radius: 2px; transition: all 0.25s; }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ── Links inside drawer ── */
+  .nav-links.open a { padding: 13px 16px; font-size: 15px; border-radius: 8px; min-height: 48px; display: flex; align-items: center; }
+  .nav-links.open .nav-cta { margin-top: 12px; justify-content: center; }
+
+  /* ── Dropdowns: always visible in drawer ── */
+  .nav-dropdown {
+    position: static !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    background: var(--raised);
+    margin: 4px 0 8px 12px;
+    box-shadow: none;
+    border-radius: 6px;
+  }
+  .has-dropdown > a::after { display: none; }
+
+  /* ── Tables: horizontal scroll ── */
+  .table-scroll-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .holdings-table { min-width: 520px; }
+  .coin-list { min-width: 480px; }
+
+  /* ── Calc tabs: horizontal scroll row ── */
+  .calc-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; scrollbar-width: none; }
+  .calc-tabs::-webkit-scrollbar { display: none; }
+  .calc-tab { flex-shrink: 0; font-size: 12px; padding: 7px 12px; min-height: 40px; }
+
+  /* ── Forms: prevent iOS zoom (needs 16px) ── */
+  .form-input, .form-select, .form-textarea { font-size: 16px !important; }
+
+  /* ── Touch targets: 44px minimum ── */
+  .btn-icon { width: 40px; height: 40px; }
+  .btn { min-height: 44px; }
+
+  /* ── Auth card ── */
+  .auth-card { padding: 28px 20px; }
+  .page-hero { padding: 40px 0 28px; }
+  .section-title { font-size: clamp(22px, 6vw, 32px); }
+  .hero-title { font-size: clamp(28px, 7vw, 44px); }
 }
 @media (max-width: 480px) {
   .page-wrap { padding: 0 16px; }
@@ -328,3 +402,130 @@ a.ticker-news-item:hover .ticker-headline { color: var(--gold); }
 .ticker-cta-badge { font-family: var(--font-m); font-size: 10px; font-weight: 700; letter-spacing: 0.8px; color: var(--void); background: var(--gold); padding: 3px 9px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; }
 .ticker-cta-text { font-size: 12px; color: var(--gold); font-weight: 600; white-space: nowrap; transition: color var(--transition); }
 a.ticker-cta:hover .ticker-cta-text { color: var(--gold-light, #F0C674); text-decoration: underline; }
+
+
+
+/* ============================================================
+   V2 ADDITIONS — FIRE Calculator + PWA + Portfolio Mobile
+   ============================================================ */
+
+@media (max-width: 480px) {
+  .page-wrap { padding: 0 16px; }
+  .section { padding: 48px 0; }
+  .hero { padding: 60px 0 50px; }
+  .stats-inner { grid-template-columns: 1fr 1fr; }
+  .nav-logo-img { height: 36px; }
+}
+
+/* ── Portfolio sidebar mobile ── */
+.pf-sidebar-toggle {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--raised);
+  border: 1px solid var(--rim);
+  border-radius: 10px;
+  color: var(--primary);
+  font-family: var(--font-b);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+.pf-sidebar-toggle .toggle-arrow { font-size: 12px; color: var(--gold); transition: transform 0.2s; }
+.pf-sidebar-toggle.collapsed .toggle-arrow { transform: rotate(-90deg); }
+.pf-sidebar-body { transition: max-height 0.3s ease; overflow: hidden; }
+
+@media (max-width: 900px) {
+  .pf-layout { grid-template-columns: 1fr; }
+  .pf-sidebar { position: static !important; max-height: none !important; }
+  .pf-sidebar-toggle { display: flex !important; }
+  .pf-sidebar-body.collapsed { max-height: 0 !important; }
+}
+
+/* ── FIRE Calculator ── */
+.fire-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.fire-section-title {
+  font-family: var(--font-h); font-size: 13px; font-weight: 700;
+  color: var(--gold); text-transform: uppercase; letter-spacing: 1px;
+  padding: 10px 0 8px; border-bottom: 1px solid var(--rim); margin-bottom: 14px;
+}
+.fire-result-hero {
+  background: linear-gradient(135deg, var(--navy) 0%, rgba(27,58,92,0.4) 100%);
+  border: 1px solid var(--navy-hi); border-radius: 10px;
+  padding: 24px; text-align: center; margin-bottom: 20px;
+}
+.fire-age { font-family: var(--font-m); font-size: 56px; font-weight: 700; color: var(--gold); line-height: 1; }
+.fire-age-label { font-size: 13px; color: var(--body); margin-top: 6px; }
+.fire-status-on  { color: var(--green); font-weight: 700; font-size: 13px; margin-top: 8px; }
+.fire-status-off { color: var(--red);   font-weight: 700; font-size: 13px; margin-top: 8px; }
+.fire-chart-wrap { background: var(--raised); border: 1px solid var(--rim); border-radius: 10px; padding: 16px; margin-top: 20px; }
+#fire-chart { width: 100%; height: 220px; }
+.expense-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.expense-table td { padding: 5px 4px; font-size: 13px; }
+.expense-table td:first-child { color: var(--body); }
+.expense-table td:last-child { text-align: right; }
+.expense-table input { background: var(--raised); border: 1px solid var(--rim); border-radius: 4px; padding: 4px 8px; color: var(--primary); font-size: 13px; width: 100px; text-align: right; }
+.expense-table input:focus { border-color: var(--gold); outline: none; }
+.asset-mix-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.asset-mix-table td { padding: 5px 4px; font-size: 13px; color: var(--body); }
+.asset-mix-table td:last-child { text-align: right; }
+.asset-mix-table input { background: var(--raised); border: 1px solid var(--rim); border-radius: 4px; padding: 4px 8px; color: var(--primary); font-size: 13px; width: 70px; text-align: right; }
+.asset-mix-table input:focus { border-color: var(--gold); outline: none; }
+
+@media (max-width: 768px) {
+  .fire-grid { grid-template-columns: 1fr; }
+  .fire-age { font-size: 44px; }
+  .result-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── PWA Install Bar ── */
+#pwa-install-bar {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--navy);
+  border-top: 1px solid var(--navy-hi);
+  padding: 14px 20px;
+  z-index: 9999;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.4);
+}
+#pwa-install-bar.show { display: flex; }
+#pwa-install-bar img { width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0; }
+#pwa-install-bar .pwa-text { flex: 1; min-width: 0; }
+#pwa-install-bar .pwa-text strong { display: block; color: var(--primary); font-size: 14px; }
+#pwa-install-bar .pwa-text span { color: var(--body); font-size: 12px; }
+#pwa-install-bar .btn-pwa { padding: 8px 16px; font-size: 13px; background: var(--gold); color: var(--void); border: none; border-radius: 6px; font-weight: 600; cursor: pointer; white-space: nowrap; min-height: 40px; }
+#pwa-install-bar .btn-pwa-close { background: none; border: none; color: var(--body); font-size: 20px; cursor: pointer; padding: 4px 8px; flex-shrink: 0; min-height: 40px; }
+
+/* iOS Safari install banner */
+#ios-install-bar {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--navy);
+  border-top: 1px solid var(--navy-hi);
+  padding: 16px 20px;
+  z-index: 9999;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.4);
+}
+#ios-install-bar.show { display: flex; }
+#ios-install-bar .ios-bar-top { display: flex; align-items: center; gap: 12px; }
+#ios-install-bar img { width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0; }
+#ios-install-bar .ios-bar-close { background: none; border: none; color: var(--body); font-size: 20px; cursor: pointer; padding: 4px 8px; margin-left: auto; min-height: 40px; }
+#ios-install-bar .ios-steps { font-size: 13px; color: var(--body); line-height: 1.6; padding: 8px 12px; background: var(--raised); border-radius: 8px; }
+#ios-install-bar .ios-steps strong { color: var(--primary); }
+
+/* ── SEO Content Blocks ── */
+.seo-content { max-width: 860px; }
+.seo-content h2 { font-family: var(--font-h); font-size: 18px; font-weight: 700; color: var(--primary); margin: 28px 0 10px; }
+.seo-content h2:first-child { margin-top: 0; }
+.seo-content h3 { font-family: var(--font-h); font-size: 15px; font-weight: 600; color: var(--primary); margin: 18px 0 6px; }
+.seo-content p { font-size: 14px; line-height: 1.75; color: var(--body); margin: 0 0 12px; }
+
+/* Keep text away from the screen edges */
+.page-wrap.section { padding-left: 24px; padding-right: 24px; }

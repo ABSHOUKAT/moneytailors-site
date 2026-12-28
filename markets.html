@@ -1,24 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-97DJFXYEBT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-97DJFXYEBT');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Live Markets — Forex, Crypto, Stocks, Commodities, Tadawul, PSX | MoneyTailors</title>
 <meta name="description" content="Live market data across 6 asset classes: Forex, Crypto, US Stocks, Commodities, Tadawul Saudi Exchange, and Pakistan Stock Exchange. Real-time prices, gainers, losers, and analysis.">
 <meta name="keywords" content="live markets, forex rates, crypto prices, stock market, tadawul, PSX, KSE-100, gold price, oil price, market data">
-<link rel="canonical" href="https://www.moneytailors.com/markets.html">
+<link rel="canonical" href="https://moneytailors.com/markets">
 <link rel="icon" type="image/png" href="images/logo-icon.png">
 <meta property="og:title" content="Live Markets — MoneyTailors">
 <meta property="og:description" content="Live data across Forex, Crypto, Stocks, Commodities, Tadawul, and PSX.">
-<meta property="og:image" content="https://www.moneytailors.com/images/logo-full.png">
-<meta property="og:url" content="https://www.moneytailors.com/markets.html">
+<meta property="og:image" content="https://moneytailors.com/images/logo-full.png">
+<meta property="og:url" content="https://moneytailors.com/markets">
 <meta property="og:type" content="website">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Live Markets","description":"Live market data hub covering Forex, Crypto, Stocks, Commodities, Tadawul, and PSX.","url":"https://www.moneytailors.com/markets.html","publisher":{"@type":"Organization","name":"MoneyTailors"}}
+{"@context":"https://schema.org","@type":"WebPage","name":"Live Markets","description":"Live market data hub covering Forex, Crypto, Stocks, Commodities, Tadawul, and PSX.","url":"https://moneytailors.com/markets","publisher":{"@type":"Organization","name":"MoneyTailors"}}
 </script>
 <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#D4A85A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MoneyTailors">
+  <link rel="apple-touch-icon" href="images/logo-icon.png">
 </head>
 <body>
+<!-- PWA Install Bar -->
+<div id="pwa-install-bar">
+  <img src="images/logo-icon.png" alt="MoneyTailors">
+  <div class="pwa-text">
+    <strong>MoneyTailors</strong>
+    <span>Add to home screen for fast access</span>
+  </div>
+  <button class="btn-pwa" id="pwa-install-btn">Install App</button>
+  <button class="btn-pwa-close" id="pwa-install-close" aria-label="Close">&#x2715;</button>
+</div>
+<!-- iOS PWA Install Bar -->
+<div id="ios-install-bar">
+  <div class="ios-bar-top">
+    <img src="images/logo-icon.png" alt="MoneyTailors">
+    <div class="pwa-text">
+      <strong>Install MoneyTailors</strong>
+      <span>Add to your home screen for fast access</span>
+    </div>
+    <button class="ios-bar-close" id="ios-bar-close" aria-label="Close">&#x2715;</button>
+  </div>
+  <div class="ios-steps">Tap <strong>Share</strong> &#x2b06; then <strong>"Add to Home Screen"</strong> &#x2795;</div>
+</div>
 
 <div class="ticker-wrap">
   <div class="tradingview-widget-container" style="height:46px">
@@ -40,7 +71,7 @@
         {"description":"USD/SAR","proName":"FX_IDC:USDSAR"},
         {"description":"USD/PKR","proName":"FX_IDC:USDPKR"},
         {"description":"TASI","proName":"TADAWUL:TASI"},
-        {"description":"KSE-100","proName":"INDEX:KSE100"},
+        {"description":"KSE-100","proName":"PSX:KSE100"},
         {"description":"Bitcoin","proName":"BITSTAMP:BTCUSD"},
         {"description":"Ethereum","proName":"BITSTAMP:ETHUSD"},
         {"description":"Solana","proName":"CRYPTO:SOLUSD"}
@@ -160,7 +191,7 @@
       <div class="tradingview-widget-container">
         <div class="tradingview-widget-container__widget"></div>
         <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
-        {"colorTheme":"dark","dateRange":"1M","showChart":true,"locale":"en","isTransparent":true,"showSymbolLogo":true,"width":"100%","height":"500","plotLineColorGrowing":"rgba(212,168,90,1)","plotLineColorFalling":"rgba(255,59,92,1)","gridLineColor":"rgba(26,37,53,0.5)","scaleFontColor":"rgba(122,155,181,1)","belowLineFillColorGrowing":"rgba(212,168,90,0.08)","belowLineFillColorFalling":"rgba(255,59,92,0.08)","symbolActiveColor":"rgba(212,168,90,0.1)","tabs":[{"title":"Indices","symbols":[{"s":"FOREXCOM:SPXUSD","d":"S&P 500"},{"s":"FOREXCOM:NSXUSD","d":"Nasdaq 100"},{"s":"TADAWUL:TASI","d":"Tadawul"},{"s":"INDEX:KSE100","d":"PSX KSE-100"}]},{"title":"Forex","symbols":[{"s":"FX:EURUSD"},{"s":"FX:GBPUSD"},{"s":"FX:USDJPY"},{"s":"FX_IDC:USDSAR"},{"s":"FX_IDC:USDPKR"},{"s":"OANDA:XAUUSD","d":"Gold"}]},{"title":"Crypto","symbols":[{"s":"BITSTAMP:BTCUSD"},{"s":"BITSTAMP:ETHUSD"},{"s":"CRYPTO:BNBUSD"},{"s":"CRYPTO:SOLUSD"}]}]}
+        {"colorTheme":"dark","dateRange":"1M","showChart":true,"locale":"en","isTransparent":true,"showSymbolLogo":true,"width":"100%","height":"500","plotLineColorGrowing":"rgba(212,168,90,1)","plotLineColorFalling":"rgba(255,59,92,1)","gridLineColor":"rgba(26,37,53,0.5)","scaleFontColor":"rgba(122,155,181,1)","belowLineFillColorGrowing":"rgba(212,168,90,0.08)","belowLineFillColorFalling":"rgba(255,59,92,0.08)","symbolActiveColor":"rgba(212,168,90,0.1)","tabs":[{"title":"Indices","symbols":[{"s":"FOREXCOM:SPXUSD","d":"S&P 500"},{"s":"FOREXCOM:NSXUSD","d":"Nasdaq 100"},{"s":"TADAWUL:TASI","d":"Tadawul"},{"s":"PSX:KSE100","d":"PSX KSE-100"}]},{"title":"Forex","symbols":[{"s":"FX:EURUSD"},{"s":"FX:GBPUSD"},{"s":"FX:USDJPY"},{"s":"FX_IDC:USDSAR"},{"s":"FX_IDC:USDPKR"},{"s":"OANDA:XAUUSD","d":"Gold"}]},{"title":"Crypto","symbols":[{"s":"BITSTAMP:BTCUSD"},{"s":"BITSTAMP:ETHUSD"},{"s":"CRYPTO:BNBUSD"},{"s":"CRYPTO:SOLUSD"}]}]}
         </script>
       </div>
     </div>
@@ -223,5 +254,12 @@
 
 <script src="js/main.js"></script>
 <script src="js/news-ticker.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(e => console.warn('SW:', e));
+  });
+}
+</script>
 </body>
 </html>

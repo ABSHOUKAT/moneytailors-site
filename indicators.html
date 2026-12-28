@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-97DJFXYEBT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-97DJFXYEBT');</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Economic Indicators — MoneyTailors | Global Macro Data</title>
   <meta name="description" content="Live economic indicators for US, UK, EU, Saudi Arabia, Pakistan, China, Japan and UAE. GDP growth, inflation, unemployment and central bank rates.">
-  <link rel="canonical" href="https://www.moneytailors.com/indicators.html">
+  <link rel="canonical" href="https://moneytailors.com/indicators">
   <link rel="stylesheet" href="css/style.css">
   <style>
     .country-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:32px; }
@@ -39,8 +42,36 @@
 
     .source-badge { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; background:var(--raised); border:1px solid var(--rim); border-radius:20px; font-size:11px; color:var(--body); }
   </style>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#D4A85A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MoneyTailors">
+  <link rel="apple-touch-icon" href="images/logo-icon.png">
 </head>
 <body>
+<!-- PWA Install Bar -->
+<div id="pwa-install-bar">
+  <img src="images/logo-icon.png" alt="MoneyTailors">
+  <div class="pwa-text">
+    <strong>MoneyTailors</strong>
+    <span>Add to home screen for fast access</span>
+  </div>
+<!-- iOS PWA Install Bar -->
+<div id="ios-install-bar">
+  <div class="ios-bar-top">
+    <img src="images/logo-icon.png" alt="MoneyTailors">
+    <div class="pwa-text">
+      <strong>Install MoneyTailors</strong>
+      <span>Add to your home screen for fast access</span>
+    </div>
+    <button class="ios-bar-close" id="ios-bar-close" aria-label="Close">&#x2715;</button>
+  </div>
+  <div class="ios-steps">Tap <strong>Share</strong> &#x2b06; then <strong>"Add to Home Screen"</strong> &#x2795;</div>
+</div>
+  <button class="btn-pwa" id="pwa-install-btn">Install App</button>
+  <button class="btn-pwa-close" id="pwa-install-close" aria-label="Close">&#x2715;</button>
+</div>
 
 <!-- Price Ticker -->
 <div class="ticker-wrap">
@@ -63,7 +94,7 @@
         {"description":"USD/SAR","proName":"FX_IDC:USDSAR"},
         {"description":"USD/PKR","proName":"FX_IDC:USDPKR"},
         {"description":"TASI","proName":"TADAWUL:TASI"},
-        {"description":"KSE-100","proName":"INDEX:KSE100"},
+        {"description":"KSE-100","proName":"PSX:KSE100"},
         {"description":"Bitcoin","proName":"BITSTAMP:BTCUSD"},
         {"description":"Ethereum","proName":"BITSTAMP:ETHUSD"},
         {"description":"Solana","proName":"CRYPTO:SOLUSD"}
@@ -120,7 +151,7 @@
   <div class="page-wrap">
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
       <div class="section-label" style="margin:0">Macro Data</div>
-      <div class="source-badge">📊 World Bank Open Data</div>
+      <div class="source-badge">📊 TradingView Live Macro Data</div>
       <div class="source-badge">🏦 Central Bank Rates</div>
     </div>
     <h1 class="section-title">Economic Indicators</h1>
@@ -149,93 +180,17 @@
     <div class="ind-card"><div class="skeleton"></div></div>
     <div class="ind-card"><div class="skeleton"></div></div>
   </div>
+  <p style="font-size:12px;color:var(--body);margin:8px 0 32px;line-height:1.6"><strong style="color:var(--primary)">About this data:</strong> Inflation, interest rate and unemployment are the latest monthly figures from each country's official statistics office, delivered via TradingView. GDP growth is the latest year-over-year reading (quarterly or annual depending on country reporting cadence). All figures update automatically as new data is released.</p>
 
   <hr class="divider">
 
-  <!-- Central Bank Rates Table -->
+  <!-- Central bank rates note (replaced static table with link to live calendar below) -->
   <div style="margin-bottom:40px">
-    <div class="section-label mb-16">Central Bank Policy Rates</div>
-    <div class="card" style="padding:0;overflow:hidden">
-      <table class="rates-table">
-        <thead>
-          <tr>
-            <th>Country / Economy</th>
-            <th>Central Bank</th>
-            <th>Rate</th>
-            <th>Direction</th>
-            <th>Last Changed</th>
-            <th>Next Meeting</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span style="margin-right:8px">🇺🇸</span>United States</td>
-            <td style="color:var(--body);font-size:13px">Federal Reserve (Fed)</td>
-            <td class="rate-val rate-med">4.25% – 4.50%</td>
-            <td><span class="tag tag-analysis">Hold</span></td>
-            <td style="font-family:var(--font-m);font-size:12px;color:var(--body)">Dec 2024</td>
-            <td style="font-family:var(--font-m);font-size:12px;color:var(--cyan)">Jul 2025</td>
-          </tr>
-          <tr>
-            <td><span style="margin-right:8px">🇬🇧</span>United Kingdom</td>
-            <td style="color:var(--body);font-size:13px">Bank of England (BoE)</td>
-            <td class="rate-val rate-med">4.50%</td>
-            <td><span class="tag tag-psx">Cutting</span></td>
-            <td style="font-family:var(--font-m);font-size:12px;color:var(--body)">Feb 2025</td>
-            <td style="font-family:var(--font-m);font-size:12px;color:var(--cyan)">May 2025</td>
-          </tr>
-          <tr>
-            <td><span style="margin-right:8px">🇪🇺</span>Euro Area</td>
-            <td style="color:var(--body);font-size:13px">European Central Bank (ECB)</td>
-            <td class="rate-val rate-med">2.65%</td>
-            <td><span class="tag tag-psx">Cutting</span></td>
-            <td style="font-family:var(--font-m);font-size:12px;color:var(--body)">Mar 2025</td>
-            <td style="font-family:var(--font-m);font-size:12px;color:var(--cyan)">Jun 2025</td>
-          </tr>
-          <tr>
-            <td><span style="margin-right:8px">🇸🇦</span>Saudi Arabia</td>
-            <td style="color:var(--body);font-size:13px">Saudi Central Bank (SAMA)</td>
-            <td class="rate-val rate-med">5.00%</td>
-            <td><span class="tag tag-analysis">Tracks Fed</span></td>
-            <td style="font-family:var(--font-m);font-size:12px;color:var(--body)">Dec 2024</td>
-            <td style="font-family:var(--font-m);font-size:12px;color:var(--cyan)">Follows Fed</td>
-          </tr>
-          <tr>
-            <td><span style="margin-right:8px">🇵🇰</span>Pakistan</td>
-            <td style="color:var(--body);font-size:13px">State Bank of Pakistan (SBP)</td>
-            <td class="rate-val rate-hi">12.00%</td>
-            <td><span class="tag tag-psx">Cutting</span></td>
-            <td style="font-family:var(--font-m);font-size:12px;color:var(--body)">Jan 2025</td>
-            <td style="font-family:var(--font-m);font-size:12px;color:var(--cyan)">Mar 2025</td>
-          </tr>
-          <tr>
-            <td><span style="margin-right:8px">🇨🇳</span>China</td>
-            <td style="color:var(--body);font-size:13px">People's Bank of China (PBoC)</td>
-            <td class="rate-val rate-lo">3.10%</td>
-            <td><span class="tag tag-psx">Easing</span></td>
-            <td style="font-family:var(--font-m);font-size:12px;color:var(--body)">Oct 2024</td>
-            <td style="font-family:var(--font-m);font-size:12px;color:var(--cyan)">Quarterly</td>
-          </tr>
-          <tr>
-            <td><span style="margin-right:8px">🇯🇵</span>Japan</td>
-            <td style="color:var(--body);font-size:13px">Bank of Japan (BoJ)</td>
-            <td class="rate-val rate-lo">0.50%</td>
-            <td><span class="tag tag-stocks">Hiking</span></td>
-            <td style="font-family:var(--font-m);font-size:12px;color:var(--body)">Jan 2025</td>
-            <td style="font-family:var(--font-m);font-size:12px;color:var(--cyan)">Mar 2025</td>
-          </tr>
-          <tr>
-            <td><span style="margin-right:8px">🇦🇪</span>UAE</td>
-            <td style="color:var(--body);font-size:13px">Central Bank of UAE (CBUAE)</td>
-            <td class="rate-val rate-med">4.40%</td>
-            <td><span class="tag tag-analysis">Tracks Fed</span></td>
-            <td style="font-family:var(--font-m);font-size:12px;color:var(--body)">Dec 2024</td>
-            <td style="font-family:var(--font-m);font-size:12px;color:var(--cyan)">Follows Fed</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="section-label mb-16">Central Bank Policy Decisions</div>
+    <div class="card" style="padding:24px">
+      <p style="font-size:14px;color:var(--body);line-height:1.7;margin-bottom:14px">Live central bank meeting dates, rate decisions, and policy statements are shown in the <strong style="color:var(--primary)">Economic Calendar</strong> below, filtered by impact and country. Both calendars below update in real time from official sources (BLS, ECB, Fed, BoE, SAMA, SBP, BoJ, PBoC).</p>
+      <p style="font-size:13px;color:var(--body);line-height:1.6;margin:0">For policy-rate research beyond meeting dates, the most authoritative free sources are the individual central bank websites: <a href="https://www.federalreserve.gov/monetarypolicy.htm" target="_blank" rel="noopener" style="color:var(--gold)">Federal Reserve</a>, <a href="https://www.ecb.europa.eu/home/html/index.en.html" target="_blank" rel="noopener" style="color:var(--gold)">ECB</a>, <a href="https://www.bankofengland.co.uk/monetary-policy" target="_blank" rel="noopener" style="color:var(--gold)">Bank of England</a>, <a href="https://www.sama.gov.sa/en-US/Pages/default.aspx" target="_blank" rel="noopener" style="color:var(--gold)">SAMA</a>, <a href="https://www.sbp.org.pk/m_policy/index.asp" target="_blank" rel="noopener" style="color:var(--gold)">SBP</a>.</p>
     </div>
-    <p style="font-size:11px;color:var(--body);margin-top:10px">Rates are manually maintained and updated after each central bank meeting. Last reviewed: January 2025.</p>
   </div>
 
   <!-- TradingView Economic Calendar -->
@@ -322,58 +277,98 @@
 
 <script src="js/main.js"></script>
 <script>
-// ---- World Bank indicator definitions ----
-const WB_INDICATORS = [
-  { id:'NY.GDP.MKTP.KD.ZG', label:'GDP Growth',       unit:'% annual',     icon:'📈' },
-  { id:'FP.CPI.TOTL.ZG',    label:'Inflation (CPI)',  unit:'% annual',     icon:'🔥' },
-  { id:'SL.UEM.TOTL.ZS',    label:'Unemployment',     unit:'% labor force', icon:'👷' },
-  { id:'BN.CAB.XOKA.GD.ZS', label:'Current Account',  unit:'% of GDP',     icon:'⚖️' },
-];
+// ============================================================
+// Live macro indicators via TradingView (scanner.tradingview.com)
+// Uses ECONOMICS:* symbols which provide current monthly figures
+// instead of World Bank's 12-18 month-lagged annual data.
+// ============================================================
 
-const COUNTRY_NAMES = {
-  US:'United States', GB:'United Kingdom', DE:'Euro Area (Germany)',
-  SA:'Saudi Arabia',  PK:'Pakistan',       CN:'China', JP:'Japan', AE:'UAE'
+// Each country has a 2-letter TradingView prefix (different from ISO code in a few cases)
+const COUNTRY_MAP = {
+  US: { name:'United States',  prefix:'US' },
+  GB: { name:'United Kingdom', prefix:'GB' },
+  EU: { name:'Euro Area',      prefix:'EU' },
+  SA: { name:'Saudi Arabia',   prefix:'SA' },
+  PK: { name:'Pakistan',       prefix:'PK' },
+  CN: { name:'China',          prefix:'CN' },
+  JP: { name:'Japan',          prefix:'JP' },
+  AE: { name:'UAE',            prefix:'AE' },
 };
 
-async function loadIndicators(wbCode) {
-  const container = document.getElementById('indicator-cards');
-  container.innerHTML = WB_INDICATORS.map(() => `<div class="ind-card"><div class="skeleton" style="height:80px;margin-bottom:10px"></div><div class="skeleton" style="height:16px;width:60%"></div></div>`).join('');
+// TradingView macro indicator suffixes (after the country prefix)
+// IRYY = Inflation YoY %, INTR = Interest Rate %, UR = Unemployment %, GDPYY = GDP YoY %
+const INDICATORS = [
+  { suffix:'GDPYY', label:'GDP Growth',     unit:'% YoY',    icon:'📈' },
+  { suffix:'IRYY',  label:'Inflation (CPI)', unit:'% YoY',   icon:'🔥' },
+  { suffix:'UR',    label:'Unemployment',    unit:'% labor', icon:'👷' },
+  { suffix:'INTR',  label:'Interest Rate',   unit:'% policy',icon:'🏦' },
+];
 
-  const codes = WB_INDICATORS.map(i => i.id).join(';');
-  const url   = `https://api.worldbank.org/v2/country/${wbCode}/indicator/${codes}?format=json&mrv=1&per_page=10`;
+const TV_SCANNER = 'https://scanner.tradingview.com/global/scan';
+
+async function loadIndicators(countryCode) {
+  const container = document.getElementById('indicator-cards');
+  container.innerHTML = INDICATORS.map(() => `<div class="ind-card"><div class="skeleton" style="height:80px;margin-bottom:10px"></div><div class="skeleton" style="height:16px;width:60%"></div></div>`).join('');
+
+  const country = COUNTRY_MAP[countryCode];
+  if (!country) return;
+
+  const tickers = INDICATORS.map(ind => `ECONOMICS:${country.prefix}${ind.suffix}`);
 
   try {
-    const res  = await fetch(url);
+    // Content-Type: text/plain to skip CORS preflight (scanner doesn't allow application/json on preflight)
+    const res = await fetch(TV_SCANNER, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({
+        symbols: { tickers },
+        columns: ['close','description','change']
+      })
+    });
     const data = await res.json();
-    const rows = data[1] || [];
+    const rows = data?.data || [];
 
-    const byIndicator = {};
-    rows.forEach(r => { if(r.value !== null) byIndicator[r.indicator.id] = r; });
+    // Map ticker → row for lookup
+    const byTicker = {};
+    rows.forEach(r => { byTicker[r.s] = r.d; });
 
-    container.innerHTML = WB_INDICATORS.map(ind => {
-      const row = byIndicator[ind.id];
-      if (!row) return buildIndCard(ind, null, null, null);
-      const val  = parseFloat(row.value);
-      const year = row.date;
-      const trend = val > 0 ? 'up' : val < 0 ? 'down' : 'flat';
-      return buildIndCard(ind, val, year, trend);
+    container.innerHTML = INDICATORS.map(ind => {
+      const ticker = `ECONOMICS:${country.prefix}${ind.suffix}`;
+      const row = byTicker[ticker];
+      if (!row || row[0] === null || row[0] === undefined) {
+        return buildIndCard(ind, null, null);
+      }
+      const val = parseFloat(row[0]);
+      const change = parseFloat(row[2]);
+      const trend = change > 0 ? 'up' : change < 0 ? 'down' : 'flat';
+      return buildIndCard(ind, val, trend);
     }).join('');
 
-  } catch(e) {
-    container.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><h3>Data temporarily unavailable</h3><p>World Bank API may be rate-limited. Please try again in a moment.</p></div>`;
+  } catch (e) {
+    container.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><h3>Data temporarily unavailable</h3><p>Please refresh in a moment.</p></div>`;
   }
 }
 
-function buildIndCard(ind, val, year, trend) {
-  const formatted = val !== null ? (Math.abs(val) < 10 ? val.toFixed(2) : val.toFixed(1)) : '—';
-  const trendHtml = val !== null ? `<div class="ind-trend ${trend === 'up' ? 'text-green' : trend === 'down' ? 'text-red' : 'text-muted'}">${trend === 'up' ? '▲' : trend === 'down' ? '▼' : '●'} ${trend}</div>` : '';
+function buildIndCard(ind, val, trend) {
+  if (val === null) {
+    return `
+      <div class="ind-card">
+        <div class="ind-label">${ind.icon} ${ind.label}</div>
+        <div class="ind-value">—</div>
+        <div class="ind-unit">${ind.unit}</div>
+        <div class="ind-year" style="font-size:11px;color:var(--body);margin-top:8px">Not reported</div>
+      </div>`;
+  }
+  const formatted = Math.abs(val) < 10 ? val.toFixed(2) : val.toFixed(1);
+  const trendIcon = trend === 'up' ? '▲' : trend === 'down' ? '▼' : '●';
+  const trendColor = trend === 'up' ? 'var(--green)' : trend === 'down' ? 'var(--red)' : 'var(--body)';
   return `
     <div class="ind-card">
       <div class="ind-label">${ind.icon} ${ind.label}</div>
-      <div class="ind-value">${formatted}${val !== null ? '<span style="font-size:16px;color:var(--body)">%</span>' : ''}</div>
+      <div class="ind-value">${formatted}<span style="font-size:16px;color:var(--body)">%</span></div>
       <div class="ind-unit">${ind.unit}</div>
-      ${year ? `<div class="ind-year">World Bank ${year}</div>` : ''}
-      ${trendHtml}
+      <div class="ind-year" style="font-size:11px;color:var(--body);margin-top:8px">TradingView · Live monthly</div>
+      <div class="ind-trend" style="font-size:12px;color:${trendColor};margin-top:6px">${trendIcon} ${trend === 'flat' ? 'unchanged' : trend === 'up' ? 'higher MoM' : 'lower MoM'}</div>
     </div>`;
 }
 
@@ -382,13 +377,20 @@ document.querySelectorAll('.country-tab').forEach(tab => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('.country-tab').forEach(t => t.classList.remove('active'));
     tab.classList.add('active');
-    loadIndicators(tab.dataset.wb);
+    loadIndicators(tab.dataset.code);
   });
 });
 
-// Load default on page open
+// Load US by default
 loadIndicators('US');
 </script>
 <script src="js/news-ticker.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(e => console.warn('SW:', e));
+  });
+}
+</script>
 </body>
 </html>

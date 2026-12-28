@@ -1,16 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-97DJFXYEBT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-97DJFXYEBT');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Portfolio — MoneyTailors</title>
 <meta name="description" content="Track your investment portfolio across stocks, crypto, forex, and commodities. Live valuation and P&L insights.">
-<link rel="canonical" href="https://www.moneytailors.com/portfolio.html">
+<link rel="canonical" href="https://moneytailors.com/portfolio">
 <link rel="icon" type="image/png" href="images/logo-icon.png">
 <meta name="robots" content="noindex,follow">
 <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#D4A85A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MoneyTailors">
+  <link rel="apple-touch-icon" href="images/logo-icon.png">
 </head>
 <body>
+<!-- PWA Install Bar -->
+<div id="pwa-install-bar">
+  <img src="images/logo-icon.png" alt="MoneyTailors">
+  <div class="pwa-text">
+    <strong>MoneyTailors</strong>
+    <span>Add to home screen for fast access</span>
+  </div>
+  <button class="btn-pwa" id="pwa-install-btn">Install App</button>
+  <button class="btn-pwa-close" id="pwa-install-close" aria-label="Close">&#x2715;</button>
+</div>
+<!-- iOS PWA Install Bar -->
+<div id="ios-install-bar">
+  <div class="ios-bar-top">
+    <img src="images/logo-icon.png" alt="MoneyTailors">
+    <div class="pwa-text">
+      <strong>Install MoneyTailors</strong>
+      <span>Add to your home screen for fast access</span>
+    </div>
+    <button class="ios-bar-close" id="ios-bar-close" aria-label="Close">&#x2715;</button>
+  </div>
+  <div class="ios-steps">Tap <strong>Share</strong> &#x2b06; then <strong>"Add to Home Screen"</strong> &#x2795;</div>
+</div>
 
 <div class="ticker-wrap">
   <div class="tradingview-widget-container" style="height:46px">
@@ -32,7 +63,7 @@
         {"description":"USD/SAR","proName":"FX_IDC:USDSAR"},
         {"description":"USD/PKR","proName":"FX_IDC:USDPKR"},
         {"description":"TASI","proName":"TADAWUL:TASI"},
-        {"description":"KSE-100","proName":"INDEX:KSE100"},
+        {"description":"KSE-100","proName":"PSX:KSE100"},
         {"description":"Bitcoin","proName":"BITSTAMP:BTCUSD"},
         {"description":"Ethereum","proName":"BITSTAMP:ETHUSD"},
         {"description":"Solana","proName":"CRYPTO:SOLUSD"}
@@ -86,125 +117,650 @@
 </nav>
 
 <!-- Auth gate -->
-<div id="auth-gate" style="display:none;text-align:center;padding:120px 24px">
+<div id="auth-gate" style="display:block;text-align:center;padding:120px 24px">
   <div class="spinner"></div>
   <p style="color:var(--body);margin-top:16px">Checking authentication...</p>
 </div>
 
-<!-- Portfolio dashboard -->
+<!-- Portfolio app (sidebar + detail) -->
 <div id="portfolio-app" style="display:none">
 
-  <div class="page-hero">
+  <div class="page-hero" style="padding-bottom:18px">
     <div class="page-wrap">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
         <div>
           <div class="section-label">Portfolio Tracker</div>
-          <h1 class="section-title" style="margin-bottom:6px">My Portfolio</h1>
+          <h1 class="section-title" style="margin-bottom:6px">My Portfolios</h1>
           <p class="section-sub" id="welcome-msg">Welcome back.</p>
         </div>
-        <div style="display:flex;gap:10px">
-          <button class="btn btn-primary" onclick="openAddModal()">+ Add Holding</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="openPortfolioForm()">+ New Portfolio</button>
           <button class="btn btn-outline" onclick="signOut()">Sign Out</button>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="page-wrap section">
+  <div class="page-wrap section" style="padding-top:8px">
+    <div class="pf-layout">
 
-    <div class="portfolio-stats" id="pf-stats">
-      <div class="pf-stat">
-        <div class="pf-stat-label">Total Value (USD)</div>
-        <div class="pf-stat-value" id="stat-value">$0.00</div>
-      </div>
-      <div class="pf-stat">
-        <div class="pf-stat-label">Total Cost (USD)</div>
-        <div class="pf-stat-value" id="stat-cost">$0.00</div>
-      </div>
-      <div class="pf-stat">
-        <div class="pf-stat-label">Unrealized P&amp;L (USD)</div>
-        <div class="pf-stat-value" id="stat-pnl">$0.00</div>
-        <div class="pf-stat-sub" id="stat-pnl-pct">—</div>
-      </div>
-      <div class="pf-stat">
-        <div class="pf-stat-label">Holdings</div>
-        <div class="pf-stat-value" id="stat-count">0</div>
-      </div>
-    </div>
-
-    <div id="usd-note" style="display:none;margin-bottom:20px;padding:10px 14px;border-radius:6px;background:rgba(212,168,90,0.08);border:1px solid rgba(212,168,90,0.25);font-size:12px;color:var(--body)">
-      Live currency rates are momentarily unavailable, so some non-USD holdings are shown at their entered value. Totals will update on the next refresh.
-    </div>
-
-    <div style="margin-bottom:24px">
-      <div class="card" style="padding:0;overflow:hidden">
-        <div class="tv-label" style="padding:14px 18px;display:flex;align-items:center;justify-content:space-between">
-          <span>Your Holdings</span>
-          <button id="refresh-btn" class="btn btn-outline" style="font-size:11px;padding:5px 10px" onclick="refreshPortfolio()">↻ Refresh Prices</button>
+      <!-- LEFT SIDEBAR: portfolio tree -->
+      <aside class="pf-sidebar card" style="padding:0;overflow:hidden">
+        <div class="pf-sidebar-header">
+          <span>Your Portfolios</span>
+          <button class="tree-btn" onclick="openPortfolioForm()" title="New top-level portfolio">+</button>
         </div>
-        <div style="overflow-x:auto" id="holdings-wrapper">
-          <table class="holdings-table">
-            <thead><tr><th>Asset</th><th>Symbol</th><th style="text-align:right">Qty</th><th style="text-align:right">Avg Cost</th><th style="text-align:right">Current</th><th style="text-align:right">Value</th><th style="text-align:right">P&amp;L</th><th></th></tr></thead>
-            <tbody id="holdings-body"><tr><td colspan="8" style="text-align:center;padding:40px"><div class="spinner"></div></td></tr></tbody>
-          </table>
+        <div id="portfolio-tree" class="pf-tree">
+          <div style="padding:24px 12px;text-align:center;color:var(--body);font-size:13px"><div class="spinner"></div></div>
         </div>
-      </div>
-    </div>
+      </aside>
 
-    <div class="disclaimer">
-      <strong>Note on prices:</strong> To conserve live market data, prices refresh at most once every 12 hours (cached in between, so no data is used when you just open the page). A green dot ● means a live price; a grey circle ○ means cost basis is shown (newly added holding awaiting next refresh, or a symbol with no free live feed such as Tadawul SAR stocks). Crypto uses CoinGecko; stocks, forex and commodities use Twelve Data. Your portfolio data is encrypted and only visible to you.
-    </div>
+      <!-- RIGHT DETAIL PANE -->
+      <main class="pf-detail">
 
+        <!-- Empty state -->
+        <div id="detail-empty" class="card" style="padding:60px 24px;text-align:center;display:block">
+          <div style="font-size:42px;margin-bottom:14px;color:var(--gold)">📊</div>
+          <h3 style="color:var(--heading);margin-bottom:8px">Select a portfolio</h3>
+          <p style="color:var(--body);font-size:13px;max-width:380px;margin:0 auto 18px">Pick a portfolio from the sidebar, or create your first one to start recording transactions.</p>
+          <button class="btn btn-primary" onclick="openPortfolioForm()">+ Create Portfolio</button>
+        </div>
+
+        <!-- Loaded state -->
+        <div id="detail-loaded" style="display:none">
+
+          <!-- Header strip -->
+          <div class="card" style="padding:18px 22px;margin-bottom:18px">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:10px">
+              <div>
+                <h2 id="selected-portfolio-name" style="font-size:22px;color:var(--heading);margin:0">...</h2>
+                <div id="selected-portfolio-meta" style="margin-top:4px;font-size:12px"></div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <button class="btn btn-primary" style="font-size:12px;padding:6px 12px" onclick="openBuyForm()">Buy</button>
+                <button class="btn btn-outline" style="font-size:12px;padding:6px 12px" onclick="openSellForm()">Sell</button>
+                <button class="btn btn-outline" style="font-size:12px;padding:6px 12px" onclick="openDepositForm()">+ Deposit</button>
+                <button class="btn btn-outline" style="font-size:12px;padding:6px 12px" onclick="openWithdrawForm()">− Withdraw</button>
+                <button class="btn btn-outline" style="font-size:12px;padding:6px 12px" onclick="openOpeningForm()">+ Opening</button>
+                <div id="more-menu-wrapper" style="position:relative">
+                  <button class="btn btn-outline" style="font-size:12px;padding:6px 12px" onclick="toggleMoreMenu()">More ▾</button>
+                  <div id="more-menu" style="display:none;position:absolute;right:0;top:36px;background:var(--bg-deep);
+                       border:1px solid var(--rim);border-radius:6px;min-width:210px;padding:6px 0;z-index:10;
+                       box-shadow:0 6px 24px rgba(0,0,0,0.4)">
+                    <div class="more-menu-item" onclick="openDividendForm()">💰 Record Dividend</div>
+                    <div class="more-menu-item" onclick="openBonusForm()">🎁 Record Bonus Shares</div>
+                    <div class="more-menu-item" onclick="openSplitForm()">✂ Record Stock Split</div>
+                    <div class="more-menu-item" onclick="openTransferFromMenu()">↪ Transfer Holding</div>
+                    <div style="height:1px;background:var(--rim);margin:6px 0"></div>
+                    <div class="more-menu-item" onclick="templateFromMenu()">📋 Download Excel Template</div>
+                    <div class="more-menu-item" onclick="importFromMenu()">📥 Import from Excel</div>
+                    <div class="more-menu-item" onclick="exportFromMenu()">📤 Export to Excel</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alerts card (only shown when rules trigger) -->
+          <div id="alerts-card" class="card" style="display:none;padding:0;overflow:hidden;margin-bottom:18px"></div>
+
+          <!-- Stats row -->
+          <div class="portfolio-stats" style="margin-bottom:18px">
+            <div class="pf-stat">
+              <div class="pf-stat-label">Total Value</div>
+              <div class="pf-stat-value" id="stat-value">—</div>
+            </div>
+            <div class="pf-stat">
+              <div class="pf-stat-label">Cost Basis</div>
+              <div class="pf-stat-value" id="stat-cost">—</div>
+            </div>
+            <div class="pf-stat">
+              <div class="pf-stat-label">Unrealized P&amp;L</div>
+              <div class="pf-stat-value" id="stat-unrealized">—</div>
+              <div class="pf-stat-sub" id="stat-unrealized-pct">—</div>
+            </div>
+            <div class="pf-stat">
+              <div class="pf-stat-label">Realized P&amp;L</div>
+              <div class="pf-stat-value" id="stat-realized">—</div>
+            </div>
+            <div class="pf-stat">
+              <div class="pf-stat-label">Holdings</div>
+              <div class="pf-stat-value" id="stat-count">0</div>
+            </div>
+            <div class="pf-stat">
+              <div class="pf-stat-label">Cash Position</div>
+              <div class="pf-stat-value" id="stat-cash">—</div>
+            </div>
+            <div class="pf-stat">
+              <div class="pf-stat-label">Fees Paid</div>
+              <div class="pf-stat-value" id="stat-fees">—</div>
+            </div>
+            <div class="pf-stat">
+              <div class="pf-stat-label">Net Tax Value</div>
+              <div class="pf-stat-value" id="stat-tax">—</div>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="card" style="padding:0;overflow:hidden">
+            <div class="tab-strip" style="display:flex;justify-content:space-between;align-items:center">
+              <div style="display:flex">
+                <button id="tab-btn-holdings" class="tab-btn tab-active" onclick="switchTab('holdings')">Holdings</button>
+                <button id="tab-btn-transactions" class="tab-btn" onclick="switchTab('transactions')">Transactions</button>
+                <button id="tab-btn-cash" class="tab-btn" onclick="switchTab('cash')">Cash Balances</button>
+                <button id="tab-btn-analytics" class="tab-btn" onclick="switchTab('analytics')">Analytics</button>
+                <button id="tab-btn-watchlist" class="tab-btn" onclick="switchTab('watchlist')">Watchlist</button>
+              </div>
+              <button class="btn-tiny" onclick="togglePrivacy()" title="Hide/show currency values" style="margin-right:8px">👁 Privacy</button>
+            </div>
+
+            <div id="tab-pane-holdings" class="tab-pane" style="display:block;overflow-x:auto">
+              <div class="table-scroll-wrap"><table class="holdings-table">
+                <thead><tr>
+                  <th>Class</th><th>Symbol</th>
+                  <th style="text-align:right">Qty</th>
+                  <th style="text-align:right">Avg Cost</th>
+                  <th style="text-align:right">Current</th>
+                  <th style="text-align:right">Value</th>
+                  <th style="text-align:right">P&amp;L</th>
+                  <th style="text-align:center;width:40px">Notes</th>
+                  <th></th>
+                </tr></thead>
+                <tbody id="tab-holdings-body"><tr><td colspan="9" style="text-align:center;padding:40px"><div class="spinner"></div></td></tr></tbody>
+              </table></div>
+            </div>
+
+            <div id="tab-pane-transactions" class="tab-pane" style="display:none;overflow-x:auto">
+              <div class="table-scroll-wrap"><table class="holdings-table">
+                <thead><tr>
+                  <th>Date</th><th>Type</th><th>Symbol / Cash</th>
+                  <th style="text-align:right">Qty</th>
+                  <th style="text-align:right">Price</th>
+                  <th style="text-align:right">Fees</th>
+                  <th style="text-align:right">CGT</th>
+                  <th style="text-align:right">Cash Impact</th>
+                  <th></th>
+                </tr></thead>
+                <tbody id="tab-transactions-body"></tbody>
+              </table>
+            </div>
+
+            <div id="tab-pane-cash" class="tab-pane" style="display:none;overflow-x:auto">
+              <div class="table-scroll-wrap"><table class="holdings-table">
+                <thead><tr><th>Currency</th><th style="text-align:right">Balance</th><th></th></tr></thead>
+                <tbody id="tab-cash-body"></tbody>
+              </table>
+            </div>
+
+            <div id="tab-pane-analytics" class="tab-pane" style="display:none">
+              <div id="tab-analytics-content" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px">
+                <div style="text-align:center;color:var(--body);padding:40px;grid-column:1/-1"><div class="spinner"></div></div>
+              </div>
+            </div>
+
+            <div id="tab-pane-watchlist" class="tab-pane" style="display:none;overflow-x:auto">
+              <div style="padding:14px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+                <div style="font-size:12px;color:var(--body);max-width:560px">
+                  Track symbols you're interested in but don't currently hold. Set a target price to see how close current price is to your entry point.
+                </div>
+                <button class="btn btn-primary" style="font-size:12px;padding:6px 12px" onclick="openWatchlistAddForm()">+ Add Symbol</button>
+              </div>
+              <div class="table-scroll-wrap"><table class="holdings-table">
+                <thead><tr>
+                  <th>Symbol</th>
+                  <th>Class</th>
+                  <th>Currency</th>
+                  <th style="text-align:right">Current</th>
+                  <th style="text-align:right">Target / Δ%</th>
+                  <th></th>
+                </tr></thead>
+                <tbody id="tab-watchlist-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="disclaimer" style="margin-top:18px">
+            <strong>How this works:</strong> The transaction log is the source of truth. Holdings, cash balances, and P&amp;L are computed live from it. Editing or deleting any past transaction will recompute everything downstream. Live prices: green ● = fetched fresh; grey ○ = cost basis shown as fallback (Tadawul SAR stocks or symbols with no free feed).
+          </div>
+        </div>
+
+      </main>
+    </div>
   </div>
 </div>
 
-<!-- Add Holding Modal -->
-<div class="modal-backdrop" id="add-modal">
+<!-- ─── Modal: Portfolio create/edit ───────────────────────── -->
+<div class="modal-backdrop" id="pf-form-modal" style="display:none">
   <div class="modal">
-    <h2 class="modal-title">Add a Holding</h2>
-    <div class="form-row">
-      <div class="form-group">
-        <label class="form-label">Asset Class</label>
-        <select class="form-select" id="h-asset">
-          <option value="stock">Stock</option>
-          <option value="crypto">Crypto</option>
-          <option value="forex">Forex</option>
-          <option value="commodity">Commodity</option>
-        </select>
+    <h2 class="modal-title" id="pf-form-title">New Portfolio</h2>
+    <form id="pf-form" onsubmit="submitPortfolioForm(event)">
+      <input type="hidden" id="pf-form-id">
+
+      <label class="modal-label">Name</label>
+      <input type="text" id="pf-form-name" class="modal-input" required placeholder="e.g. Long-term Equity, KSA Tadawul, Crypto Bag">
+
+      <label class="modal-label">Parent portfolio (optional)</label>
+      <select id="pf-form-parent" class="modal-input">
+        <option value="">— No parent (top-level) —</option>
+      </select>
+
+      <label class="modal-label">Base reporting currency</label>
+      <select id="pf-form-currency" class="modal-input">
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+        <option value="GBP">GBP</option>
+        <option value="SAR">SAR</option>
+        <option value="PKR">PKR</option>
+        <option value="AED">AED</option>
+      </select>
+
+      <label class="modal-label">Cost basis method</label>
+      <select id="pf-form-cost-basis" class="modal-input">
+        <option value="WAC">Weighted Average (simplest, default)</option>
+        <option value="FIFO">FIFO (Pakistan CGT compliant)</option>
+        <option value="LIFO">LIFO</option>
+      </select>
+      <div style="font-size:11px;color:var(--body);margin-top:4px;margin-bottom:14px">Determines how realized P&amp;L is computed on partial sells. Cannot be changed retroactively without recomputing.</div>
+
+      <div style="display:flex;gap:10px;margin-top:18px">
+        <button type="submit" class="btn btn-primary" style="flex:1">Save</button>
+        <button type="button" class="btn btn-outline" onclick="hideModal('pf-form-modal')" style="flex:1">Cancel</button>
       </div>
-      <div class="form-group">
-        <label class="form-label">Currency</label>
-        <select class="form-select" id="h-currency">
-          <option value="USD">USD</option><option value="SAR">SAR</option><option value="PKR">PKR</option><option value="AED">AED</option><option value="EUR">EUR</option>
-        </select>
-      </div>
-    </div>
-    <div class="form-group">
-      <label class="form-label">Symbol (e.g. AAPL, BTC, OGDC)</label>
-      <input class="form-input" type="text" id="h-symbol" placeholder="AAPL" required>
-    </div>
-    <div class="form-group">
-      <label class="form-label">Name (optional)</label>
-      <input class="form-input" type="text" id="h-name" placeholder="Apple Inc.">
-    </div>
-    <div class="form-row">
-      <div class="form-group">
-        <label class="form-label">Quantity</label>
-        <input class="form-input" type="number" id="h-quantity" step="any" required>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Avg Cost / Unit</label>
-        <input class="form-input" type="number" id="h-cost" step="any" required>
-      </div>
-    </div>
-    <div style="display:flex;gap:10px;margin-top:8px">
-      <button class="btn btn-primary" onclick="submitHolding()" style="flex:1">Save Holding</button>
-      <button class="btn btn-outline" onclick="closeAddModal()">Cancel</button>
-    </div>
-    <div id="h-msg" style="margin-top:14px;font-size:13px;color:var(--red)"></div>
+    </form>
   </div>
 </div>
 
+<!-- ─── Modal: Notes / tags / target price ──────────────────── -->
+<div class="modal-backdrop" id="notes-form-modal" style="display:none">
+  <div class="modal">
+    <h2 class="modal-title" id="notes-form-title">Notes</h2>
+    <form id="notes-form" onsubmit="submitNotesForm(event)">
+      <input type="hidden" id="notes-form-symbol">
+      <input type="hidden" id="notes-form-asset-class">
+      <input type="hidden" id="notes-form-currency">
+
+      <label class="modal-label">Target price (optional)</label>
+      <input type="number" id="notes-form-target" class="modal-input" step="any" min="0" placeholder="e.g. 350">
+      <div style="font-size:11px;color:var(--body);margin-top:2px;margin-bottom:14px">When set, the holdings table shows current vs. target as a percentage badge.</div>
+
+      <label class="modal-label">Tags (comma-separated, optional)</label>
+      <input type="text" id="notes-form-tags" class="modal-input" placeholder="e.g. long-term, dividend, oversold">
+
+      <label class="modal-label">Investment thesis / notes</label>
+      <textarea id="notes-form-text" class="modal-input" rows="5" style="font-family:inherit;resize:vertical"
+        placeholder="Why you bought, what to watch, when to exit..."></textarea>
+
+      <div style="display:flex;gap:10px;margin-top:18px">
+        <button type="submit" class="btn btn-primary" style="flex:1">Save</button>
+        <button type="button" class="btn btn-outline" onclick="hideModal('notes-form-modal')" style="flex:1">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ─── Modal: Transfer holding to another portfolio ────────── -->
+<div class="modal-backdrop" id="transfer-form-modal" style="display:none">
+  <div class="modal">
+    <h2 class="modal-title" id="transfer-form-title">Transfer Holding</h2>
+    <form id="transfer-form" onsubmit="submitTransferForm(event)">
+      <input type="hidden" id="transfer-symbol">
+      <input type="hidden" id="transfer-asset-class">
+      <input type="hidden" id="transfer-currency">
+      <input type="hidden" id="transfer-max-qty">
+
+      <label class="modal-label">Destination portfolio</label>
+      <select id="transfer-dest" class="modal-input" required>
+        <option value="">— Select destination portfolio —</option>
+      </select>
+
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:14px">
+        <div>
+          <label class="modal-label">Quantity to transfer</label>
+          <input type="number" id="transfer-qty" class="modal-input" step="any" min="0" required>
+          <div id="transfer-qty-hint" style="font-size:11px;color:var(--body);margin-top:2px"></div>
+        </div>
+        <div>
+          <label class="modal-label">Date</label>
+          <input type="date" id="transfer-date" class="modal-input" required>
+        </div>
+      </div>
+
+      <label class="modal-label" style="margin-top:14px">Notes (optional)</label>
+      <input type="text" id="transfer-notes" class="modal-input" placeholder="Reason for transfer">
+
+      <div style="background:rgba(80,180,230,0.08);border:1px solid rgba(80,180,230,0.25);border-radius:6px;
+                  padding:10px 14px;margin-top:14px;font-size:12px;color:var(--body);line-height:1.5">
+        Transfers preserve cost basis. The source portfolio's weighted-average cost will be carried over to the destination as the entry price. No realized P&amp;L is generated, no cash is moved.
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:18px">
+        <button type="submit" class="btn btn-primary" style="flex:1">Transfer</button>
+        <button type="button" class="btn btn-outline" onclick="hideModal('transfer-form-modal')" style="flex:1">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ─── Modal: Excel import ─────────────────────────────────── -->
+<div class="modal-backdrop" id="import-modal" style="display:none">
+  <div class="modal" style="max-width:640px">
+    <h2 class="modal-title">Import Transactions from Excel</h2>
+
+    <div style="background:rgba(212,168,90,0.08);border:1px solid rgba(212,168,90,0.25);border-radius:6px;
+                padding:10px 14px;margin-bottom:14px;font-size:12px;color:var(--body);line-height:1.5">
+      Don't have the template? <a href="#" onclick="event.preventDefault();downloadExcelTemplate()" style="color:var(--gold)">Download it here</a> — it includes column definitions and sample rows.
+    </div>
+
+    <label class="modal-label">Select XLSX file</label>
+    <input type="file" id="import-file" accept=".xlsx,.xls" class="modal-input" onchange="handleImportFileSelect(event)">
+
+    <div id="import-preview" style="margin-top:14px"></div>
+
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button type="button" id="import-confirm-btn" class="btn btn-primary" style="flex:1;display:none" onclick="confirmImport()">Import</button>
+      <button type="button" class="btn btn-outline" onclick="hideModal('import-modal')" style="flex:1">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Modal: Watchlist add ────────────────────────────────── -->
+<div class="modal-backdrop" id="wl-form-modal" style="display:none">
+  <div class="modal">
+    <h2 class="modal-title">Add to Watchlist</h2>
+    <form id="wl-form" onsubmit="submitWatchlistForm(event)">
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px">
+        <div>
+          <label class="modal-label">Symbol</label>
+          <input type="text" id="wl-symbol" class="modal-input" required placeholder="e.g. OGDC, AAPL, BTC">
+        </div>
+        <div>
+          <label class="modal-label">Asset Class</label>
+          <select id="wl-asset-class" class="modal-input">
+            <option value="stock">Stock</option>
+            <option value="etf">ETF</option>
+            <option value="crypto">Crypto</option>
+            <option value="forex">Forex</option>
+            <option value="commodity">Commodity</option>
+          </select>
+        </div>
+        <div>
+          <label class="modal-label">Currency</label>
+          <select id="wl-currency" class="modal-input">
+            <option value="USD">USD</option>
+            <option value="PKR">PKR</option>
+            <option value="SAR">SAR</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="AED">AED</option>
+            <option value="INR">INR</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="modal-label" style="margin-top:14px">Target entry price (optional)</label>
+      <input type="number" id="wl-target" class="modal-input" step="any" min="0" placeholder="e.g. 120 — the price at which you'd consider buying">
+
+      <label class="modal-label" style="margin-top:14px">Notes (optional)</label>
+      <textarea id="wl-notes" class="modal-input" rows="3" style="font-family:inherit;resize:vertical" placeholder="Why on the radar, key catalysts, target horizon..."></textarea>
+
+      <div style="display:flex;gap:10px;margin-top:18px">
+        <button type="submit" class="btn btn-primary" style="flex:1">Add</button>
+        <button type="button" class="btn btn-outline" onclick="hideModal('wl-form-modal')" style="flex:1">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ─── Modal: Transaction (Buy/Sell/Deposit/Withdraw/Opening) ─ -->
+<div class="modal-backdrop" id="tx-form-modal" style="display:none">
+  <div class="modal" style="max-width:560px">
+    <h2 class="modal-title" id="tx-form-title">New Transaction</h2>
+    <form id="tx-form" onsubmit="submitTransactionForm(event)">
+      <input type="hidden" id="tx-form-id">
+      <input type="hidden" id="tx-form-type">
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px">
+        <div>
+          <label class="modal-label">Trade date</label>
+          <input type="date" id="tx-date" class="modal-input" required>
+        </div>
+        <div></div>
+      </div>
+
+      <!-- Asset group: shown for OPENING / BUY / SELL / DIVIDEND / BONUS / SPLIT -->
+      <div id="tx-group-asset" style="display:none">
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:6px">
+          <div>
+            <label class="modal-label">Symbol</label>
+            <input type="text" id="tx-symbol" class="modal-input" placeholder="OGDC, AAPL, BTC, 2222" style="text-transform:uppercase">
+          </div>
+          <div>
+            <label class="modal-label">Asset class</label>
+            <select id="tx-asset-class" class="modal-input">
+              <option value="stock">Stock</option>
+              <option value="etf">ETF / Fund</option>
+              <option value="crypto">Crypto</option>
+              <option value="forex">Forex</option>
+              <option value="commodity">Commodity</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:6px">
+          <div>
+            <label class="modal-label" id="tx-qty-label">Quantity</label>
+            <input type="number" id="tx-qty" class="modal-input" step="any" min="0" placeholder="100">
+            <div id="tx-qty-hint" style="font-size:11px;color:var(--body);margin-top:2px"></div>
+          </div>
+          <div>
+            <label class="modal-label" id="tx-price-label">Price per unit</label>
+            <input type="number" id="tx-price" class="modal-input" step="any" min="0" placeholder="125.50">
+          </div>
+          <div>
+            <label class="modal-label">Currency</label>
+            <select id="tx-currency" class="modal-input">
+              <option value="USD">USD</option>
+              <option value="PKR">PKR</option>
+              <option value="SAR">SAR</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="AED">AED</option>
+              <option value="INR">INR</option>
+              <option value="JPY">JPY</option>
+              <option value="CNY">CNY</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cost group: shown for BUY / SELL only -->
+      <div id="tx-group-cost" style="display:none;margin-top:8px">
+        <div style="font-size:11px;color:var(--body);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px">Costs (optional)</div>
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:6px">
+          <div>
+            <label class="modal-label">Commission</label>
+            <input type="number" id="tx-commission" class="modal-input" step="any" min="0" placeholder="0">
+          </div>
+          <div>
+            <label class="modal-label">Mode</label>
+            <select id="tx-commission-mode" class="modal-input">
+              <option value="abs">Amount</option>
+              <option value="pct">% of value</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:6px">
+          <div>
+            <label class="modal-label" id="tx-tax-label">Tax / CGT</label>
+            <input type="number" id="tx-tax" class="modal-input" step="any" min="0" placeholder="0">
+          </div>
+          <div id="tx-tax-mode-wrapper">
+            <label class="modal-label">Mode</label>
+            <select id="tx-tax-mode" class="modal-input">
+              <option value="abs">Amount</option>
+              <option value="pct">% of value</option>
+            </select>
+          </div>
+        </div>
+        <div id="tx-tax-hint" style="font-size:11px;color:var(--body);margin-top:-2px;margin-bottom:6px"></div>
+      </div>
+
+      <!-- Cash group: DEPOSIT / WITHDRAW / DIVIDEND / FEE -->
+      <div id="tx-group-cash" style="display:none">
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:6px">
+          <div>
+            <label class="modal-label">Amount</label>
+            <input type="number" id="tx-cash-amount" class="modal-input" step="any" min="0" placeholder="10000">
+          </div>
+          <div>
+            <label class="modal-label">Currency</label>
+            <select id="tx-cash-currency" class="modal-input">
+              <option value="USD">USD</option>
+              <option value="PKR">PKR</option>
+              <option value="SAR">SAR</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="AED">AED</option>
+              <option value="INR">INR</option>
+              <option value="JPY">JPY</option>
+              <option value="CNY">CNY</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <label class="modal-label" style="margin-top:8px">Notes (optional)</label>
+      <input type="text" id="tx-notes" class="modal-input" placeholder="">
+
+      <div style="display:flex;gap:10px;margin-top:18px">
+        <button type="submit" class="btn btn-primary" style="flex:1">Save Transaction</button>
+        <button type="button" class="btn btn-outline" onclick="hideModal('tx-form-modal')" style="flex:1">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ─── CSS additions for portfolio v3 layout ─────────────── -->
+<style>
+.pf-layout { display:grid; grid-template-columns: 280px 1fr; gap:20px; align-items:start; }
+@media (max-width: 900px) {
+  .pf-layout { grid-template-columns: 1fr; }
+  .pf-sidebar { max-height:none; }
+}
+.pf-sidebar { position:sticky; top:90px; max-height:calc(100vh - 120px); display:flex; flex-direction:column; }
+.pf-sidebar-header {
+  padding:14px 16px; font-size:12px; font-weight:600; color:var(--heading);
+  text-transform:uppercase; letter-spacing:0.5px; border-bottom:1px solid var(--rim);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.pf-tree { padding:8px 0; overflow-y:auto; flex:1; }
+.tree-node { font-size:13px; }
+.tree-row {
+  display:flex; align-items:center; padding:7px 12px; gap:6px;
+  cursor:pointer; transition:background .15s; min-height:32px;
+}
+.tree-row:hover { background:var(--raised); }
+.tree-node-active > .tree-row { background:rgba(212,168,90,0.12); color:var(--gold); }
+.tree-arrow { color:var(--body); font-size:10px; flex-shrink:0; width:10px; }
+.tree-name { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.tree-actions { display:none; flex-shrink:0; gap:2px; }
+.tree-row:hover .tree-actions, .tree-node-active > .tree-row .tree-actions { display:inline-flex; }
+.tree-btn {
+  background:transparent; border:1px solid var(--rim); color:var(--body);
+  width:22px; height:22px; border-radius:4px; cursor:pointer;
+  font-size:12px; display:inline-flex; align-items:center; justify-content:center;
+  padding:0; line-height:1;
+}
+.tree-btn:hover { color:var(--gold); border-color:var(--gold); }
+
+.tab-strip { display:flex; border-bottom:1px solid var(--rim); }
+.tab-btn {
+  background:transparent; border:none; color:var(--body);
+  padding:14px 20px; font-size:13px; font-weight:600; cursor:pointer;
+  border-bottom:2px solid transparent; transition:all .15s;
+}
+.tab-btn:hover { color:var(--heading); }
+.tab-active { color:var(--gold) !important; border-bottom-color:var(--gold) !important; }
+
+.tx-type {
+  display:inline-block; font-size:10px; font-weight:600; padding:3px 7px;
+  border-radius:3px; text-transform:uppercase; letter-spacing:0.5px;
+}
+.tx-type-BUY     { background:rgba(0,229,122,0.15); color:var(--green); }
+.tx-type-SELL    { background:rgba(255,99,99,0.15); color:var(--red); }
+.tx-type-OPENING { background:rgba(160,160,160,0.15); color:var(--body); }
+.tx-type-DEPOSIT { background:rgba(0,229,122,0.15); color:var(--green); }
+.tx-type-WITHDRAW{ background:rgba(255,99,99,0.15); color:var(--red); }
+.tx-type-DIVIDEND, .tx-type-BONUS { background:rgba(212,168,90,0.15); color:var(--gold); }
+.tx-type-SPLIT   { background:rgba(160,160,160,0.15); color:var(--body); }
+.tx-type-TRANSFER_IN, .tx-type-TRANSFER_OUT { background:rgba(80,180,230,0.15); color:var(--cyan,#50b4e6); }
+.tx-type-FEE     { background:rgba(255,99,99,0.15); color:var(--red); }
+
+.tag-mini {
+  display:inline-block; font-size:10px; padding:2px 6px; border-radius:3px;
+  background:var(--raised); color:var(--body); text-transform:uppercase; letter-spacing:0.3px;
+}
+
+.btn-tiny {
+  background:transparent; border:1px solid var(--rim); color:var(--body);
+  padding:4px 10px; font-size:11px; border-radius:4px; cursor:pointer;
+  transition:all .15s; margin-left:4px;
+}
+.btn-tiny:hover { color:var(--gold); border-color:var(--gold); }
+.btn-tiny.btn-danger { color:var(--red); }
+.btn-tiny.btn-danger:hover { background:var(--red); color:white; border-color:var(--red); }
+
+.modal-backdrop {
+  position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:1000;
+  align-items:center; justify-content:center; padding:20px;
+}
+.portfolio-stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:14px; }
+
+/* V2: More menu */
+.more-menu-item {
+  padding:8px 14px; font-size:13px; cursor:pointer; transition:background .15s;
+  color:var(--heading);
+}
+.more-menu-item:hover { background:var(--raised); color:var(--gold); }
+
+/* V2: Alerts */
+.alert-row {
+  display:flex; align-items:flex-start; gap:10px; padding:8px 18px; font-size:13px; line-height:1.45;
+}
+.alert-dot {
+  width:8px; height:8px; border-radius:50%; margin-top:6px; flex-shrink:0;
+}
+.alert-info    .alert-dot { background:var(--cyan, #50b4e6); }
+.alert-warning .alert-dot { background:var(--gold); }
+.alert-danger  .alert-dot { background:var(--red); }
+.alert-info    .alert-message { color:var(--body); }
+.alert-warning .alert-message { color:var(--heading); }
+.alert-danger  .alert-message { color:var(--red); }
+
+/* V3: Analytics blocks */
+.alloc-block {
+  background:var(--bg-card); border:1px solid var(--rim); border-radius:8px; padding:16px 18px;
+}
+.alloc-block h4 {
+  font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;
+  color:var(--heading); margin:0 0 14px 0;
+}
+
+/* V3: Privacy / blur mode */
+body.privacy-on .pf-stat-value,
+body.privacy-on .holdings-table td[style*="font-family"],
+body.privacy-on .alert-row .alert-message {
+  filter: blur(6px);
+  transition: filter 0.15s;
+}
+body.privacy-on .pf-stat-value:hover,
+body.privacy-on .holdings-table td[style*="font-family"]:hover,
+body.privacy-on .alert-row:hover .alert-message {
+  filter: blur(0);
+}
+
+/* V3: Tab pane scroll for analytics */
+#tab-pane-analytics { padding:14px 0; }
+</style>
 <footer class="footer">
   <div class="footer-grid">
     <div>
@@ -259,254 +815,17 @@
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/main.js"></script>
-<script src="js/portfolio.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="js/portfolio-calc.js"></script>
+<script src="js/portfolio-app.js"></script>
+<script src="js/news-ticker.js"></script>
 <script>
-let userId = null;
-let currentHoldings = [];
-
-window.addEventListener('load', async () => {
-  document.getElementById('auth-gate').style.display = 'block';
-  if (!initSupabase()) {
-    document.getElementById('auth-gate').innerHTML = '<h3 style="color:var(--red)">Portfolio not configured</h3><p style="color:var(--body);margin-top:8px">Set SUPABASE_URL and SUPABASE_ANON_KEY in js/portfolio.js after deployment.</p>';
-    return;
-  }
-  const user = await getUser();
-  if (!user) {
-    window.location.href = 'login.html';
-    return;
-  }
-  userId = user.id;
-  document.getElementById('welcome-msg').textContent = `Welcome back, ${user.user_metadata?.full_name || user.email.split('@')[0]}.`;
-  document.getElementById('auth-gate').style.display = 'none';
-  document.getElementById('portfolio-app').style.display = 'block';
-  await loadPortfolio();
-});
-
-// ── Price refresh cooldown (protects the 800 calls/day Twelve Data quota) ──
-// IMPORTANT: only ASSET PRICES are gated by this cooldown. Currency (FX) rates
-// come from a free, unlimited, keyless source (open.er-api.com) and are ALWAYS
-// fetched live on every page load, independent of the price cooldown.
-const REFRESH_COOLDOWN_MS = 12 * 60 * 60 * 1000; // 12 hours
-const CACHE_VERSION = 'v2'; // bump to invalidate old cached shapes
-
-function cacheKey()      { return `mt_pf_cache_${CACHE_VERSION}_${userId}`; }
-function lastRefreshKey(){ return `mt_pf_last_${CACHE_VERSION}_${userId}`; }
-
-function getLastRefresh() {
-  try { return parseInt(localStorage.getItem(lastRefreshKey()) || '0', 10); }
-  catch { return 0; }
-}
-function setLastRefresh(ts) {
-  try { localStorage.setItem(lastRefreshKey(), String(ts)); } catch {}
-}
-// Cache stores ONLY native-currency prices keyed by holding id: { id: {price, live} }
-function savePriceCache(map) {
-  try { localStorage.setItem(cacheKey(), JSON.stringify(map)); } catch {}
-}
-function loadPriceCache() {
-  try {
-    const raw = localStorage.getItem(cacheKey());
-    return raw ? JSON.parse(raw) : null;
-  } catch { return null; }
-}
-function cooldownRemainingMs() {
-  const elapsed = Date.now() - getLastRefresh();
-  return Math.max(0, REFRESH_COOLDOWN_MS - elapsed);
-}
-function fmtCooldown(ms) {
-  const h = Math.floor(ms / 3600000);
-  const m = Math.floor((ms % 3600000) / 60000);
-  if (h > 0) return `${h}h ${m}m`;
-  return `${m}m`;
-}
-
-// Build the final enriched holdings from: holdings + a price map (native price per id) + live FX rates.
-// FX rates are always live here, so USD totals are always current regardless of price cooldown.
-function buildEnriched(holdings, priceMap, fxRates) {
-  return holdings.map(h => {
-    const pm = priceMap[h.id];
-    let current_price = (pm && pm.price != null) ? pm.price : h.avg_cost;
-    let live = !!(pm && pm.live && pm.price != null);
-
-    const cur = h.currency || 'USD';
-    const fx  = fxRates ? fxRates[cur] : (cur === 'USD' ? 1 : null);
-    const usd_rate = (fx !== null && fx !== undefined && !isNaN(fx)) ? fx : (cur === 'USD' ? 1 : null);
-
-    const current_value = current_price * h.quantity;
-    const cost_basis    = h.avg_cost * h.quantity;
-    const pnl           = (current_price - h.avg_cost) * h.quantity;
-
-    return {
-      ...h, current_price, live_price: live,
-      current_value, cost_basis, pnl,
-      pnl_pct: h.avg_cost ? ((current_price - h.avg_cost)/h.avg_cost)*100 : 0,
-      usd_rate,
-      current_value_usd: usd_rate !== null ? current_value * usd_rate : null,
-      cost_basis_usd:    usd_rate !== null ? cost_basis * usd_rate : null,
-      pnl_usd:           usd_rate !== null ? pnl * usd_rate : null,
-    };
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(e => console.warn('SW:', e));
   });
-}
-
-async function loadPortfolio(forceLive = false) {
-  const holdings = await fetchHoldings();
-
-  if (!holdings.length) {
-    currentHoldings = [];
-    renderHoldings();
-    renderStats();
-    updateRefreshButton();
-    return;
-  }
-
-  // 1) ALWAYS fetch live FX rates (free/unlimited/keyless) for every currency present
-  const fxRates = await getUsdConversionRates(holdings.map(h => h.currency || 'USD'));
-
-  // 2) Get asset PRICES — live if allowed (forceLive + cooldown clear, or no cache yet), else cached
-  const remaining = cooldownRemainingMs();
-  let priceMap = loadPriceCache();
-
-  const shouldFetchLive = (forceLive && remaining === 0) || (!priceMap && remaining === 0);
-  if (shouldFetchLive) {
-    const enrichedLive = await refreshAllPrices(holdings); // hits Twelve Data + CoinGecko for prices
-    // Reduce to a compact native-price map for caching
-    priceMap = {};
-    enrichedLive.forEach(e => { priceMap[e.id] = { price: e.current_price, live: e.live_price }; });
-    savePriceCache(priceMap);
-    setLastRefresh(Date.now());
-  } else if (!priceMap) {
-    priceMap = {}; // no cache and on cooldown → prices fall back to cost basis
-  }
-
-  // 3) Combine prices (cached/live) with ALWAYS-LIVE fx
-  currentHoldings = buildEnriched(holdings, priceMap, fxRates);
-
-  renderHoldings();
-  renderStats();
-  updateRefreshButton();
-}
-
-function updateRefreshButton() {
-  const btn = document.getElementById('refresh-btn');
-  if (!btn) return;
-  const remaining = cooldownRemainingMs();
-  if (remaining > 0) {
-    btn.disabled = true;
-    btn.style.opacity = '0.5';
-    btn.style.cursor = 'not-allowed';
-    btn.textContent = `↻ Next refresh in ${fmtCooldown(remaining)}`;
-  } else {
-    btn.disabled = false;
-    btn.style.opacity = '1';
-    btn.style.cursor = 'pointer';
-    btn.textContent = '↻ Refresh Prices';
-  }
-}
-
-async function refreshPortfolio() {
-  const remaining = cooldownRemainingMs();
-  if (remaining > 0) {
-    alert(`To conserve live data, prices can be refreshed once every 12 hours.\n\nNext refresh available in ${fmtCooldown(remaining)}.`);
-    return;
-  }
-  const btn = document.getElementById('refresh-btn');
-  if (btn) { btn.textContent = '↻ Refreshing...'; btn.disabled = true; }
-  await loadPortfolio(true);
-}
-
-function renderHoldings() {
-  const tbody = document.getElementById('holdings-body');
-  if (!currentHoldings.length) {
-    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:40px;color:var(--body)">No holdings yet. Click <strong>+ Add Holding</strong> to start.</td></tr>`;
-    return;
-  }
-  tbody.innerHTML = currentHoldings.map(h => {
-    const pnlClass = h.pnl >= 0 ? 'text-green' : 'text-red';
-    const pnlSign = h.pnl >= 0 ? '+' : '';
-    return `
-      <tr>
-        <td><span class="asset-chip ${h.asset_class}">${h.asset_class}</span></td>
-        <td><strong>${h.symbol}</strong><div style="font-size:11px;color:var(--body)">${h.name || ''}</div></td>
-        <td class="mono" style="text-align:right">${fmtNum(h.quantity, 4)}</td>
-        <td class="mono" style="text-align:right">${h.currency} ${fmtNum(h.avg_cost, 2)}</td>
-        <td class="mono" style="text-align:right">${h.currency} ${fmtNum(h.current_price, 2)}${h.live_price ? ' <span style="color:var(--green);font-size:10px" title="Live price">●</span>' : ' <span style="color:var(--body);font-size:10px" title="No live price available — showing your cost basis">○</span>'}</td>
-        <td class="mono" style="text-align:right">${h.currency} ${fmtNum(h.current_value, 2)}</td>
-        <td class="mono ${pnlClass}" style="text-align:right">${pnlSign}${fmtNum(h.pnl, 2)}<div style="font-size:11px">${pnlSign}${h.pnl_pct.toFixed(2)}%</div></td>
-        <td style="text-align:right"><button class="btn-icon delete" onclick="removeHolding('${h.id}')" title="Delete">✕</button></td>
-      </tr>`;
-  }).join('');
-}
-
-function renderStats() {
-  // Convert everything to USD for the portfolio totals.
-  // If a holding has no FX rate (e.g. Tadawul SAR price unavailable on free tier),
-  // fall back to its native value so totals are still approximately complete.
-  let totalValueUsd = 0, totalCostUsd = 0, anyUnconverted = false;
-  currentHoldings.forEach(h => {
-    const v = (h.current_value_usd !== null && h.current_value_usd !== undefined) ? h.current_value_usd : h.current_value;
-    const c = (h.cost_basis_usd    !== null && h.cost_basis_usd    !== undefined) ? h.cost_basis_usd    : h.cost_basis;
-    if (h.current_value_usd === null || h.current_value_usd === undefined) {
-      if ((h.currency || 'USD') !== 'USD') anyUnconverted = true;
-    }
-    totalValueUsd += (v || 0);
-    totalCostUsd  += (c || 0);
-  });
-  const totalPnl = totalValueUsd - totalCostUsd;
-  const pnlPct   = totalCostUsd > 0 ? (totalPnl/totalCostUsd)*100 : 0;
-
-  document.getElementById('stat-value').textContent = '$' + fmtNum(totalValueUsd);
-  document.getElementById('stat-cost').textContent  = '$' + fmtNum(totalCostUsd);
-  const pnlEl = document.getElementById('stat-pnl');
-  pnlEl.textContent = (totalPnl>=0?'+':'') + '$' + fmtNum(Math.abs(totalPnl));
-  pnlEl.style.color = totalPnl >= 0 ? 'var(--green)' : 'var(--red)';
-  const pctEl = document.getElementById('stat-pnl-pct');
-  pctEl.textContent = (pnlPct>=0?'+':'') + pnlPct.toFixed(2) + '%';
-  pctEl.style.color = totalPnl >= 0 ? 'var(--green)' : 'var(--red)';
-  document.getElementById('stat-count').textContent = currentHoldings.length;
-
-  // Show a small note if some currencies couldn't be converted
-  const noteEl = document.getElementById('usd-note');
-  if (noteEl) {
-    noteEl.style.display = anyUnconverted ? 'block' : 'none';
-  }
-}
-
-function fmtNum(n, d=2) {
-  if (n === null || isNaN(n)) return '0.00';
-  return Number(n).toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d});
-}
-
-function openAddModal()  { document.getElementById('add-modal').classList.add('open'); }
-function closeAddModal() { document.getElementById('add-modal').classList.remove('open'); document.getElementById('h-msg').textContent = ''; }
-
-async function submitHolding() {
-  const msg = document.getElementById('h-msg');
-  msg.textContent = '';
-  const holding = {
-    asset_class: document.getElementById('h-asset').value,
-    symbol:      document.getElementById('h-symbol').value.trim().toUpperCase(),
-    name:        document.getElementById('h-name').value.trim(),
-    quantity:    document.getElementById('h-quantity').value,
-    avg_cost:    document.getElementById('h-cost').value,
-    currency:    document.getElementById('h-currency').value
-  };
-  if (!holding.symbol || !holding.quantity || !holding.avg_cost) {
-    msg.textContent = 'Please fill all required fields.';
-    return;
-  }
-  const { error } = await addHolding(holding);
-  if (error) { msg.textContent = (error.message || 'Could not save'); return; }
-  closeAddModal();
-  ['h-symbol','h-name','h-quantity','h-cost'].forEach(id => document.getElementById(id).value='');
-  await loadPortfolio();
-}
-
-async function removeHolding(id) {
-  if (!confirm('Delete this holding?')) return;
-  await deleteHolding(id);
-  await loadPortfolio();
 }
 </script>
 </body>

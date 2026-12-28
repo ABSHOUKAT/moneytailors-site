@@ -1,25 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-97DJFXYEBT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-97DJFXYEBT');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Crypto Market — Top Gainers, Losers, Volume Leaders | MoneyTailors</title>
 <meta name="description" content="Live crypto market: top gainers, losers, volume leaders, and trending coins. Bitcoin, Ethereum, and 100+ altcoins. Powered by CoinGecko, free and real-time.">
 <meta name="keywords" content="crypto prices, top crypto gainers, crypto losers, bitcoin price, ethereum, altcoins, crypto market cap, digital assets">
-<link rel="canonical" href="https://www.moneytailors.com/markets-crypto.html">
+<link rel="canonical" href="https://moneytailors.com/markets-crypto">
 <link rel="icon" type="image/png" href="images/logo-icon.png">
 <meta property="og:title" content="Crypto Market Dashboard — MoneyTailors">
 <meta property="og:description" content="Live top gainers, losers, and volume leaders across the crypto market.">
-<meta property="og:image" content="https://www.moneytailors.com/images/logo-full.png">
-<meta property="og:url" content="https://www.moneytailors.com/markets-crypto.html">
+<meta property="og:image" content="https://moneytailors.com/images/logo-full.png">
+<meta property="og:url" content="https://moneytailors.com/markets-crypto">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Crypto Market Dashboard","description":"Live crypto market data including top gainers, losers, and volume leaders.","url":"https://www.moneytailors.com/markets-crypto.html","publisher":{"@type":"Organization","name":"MoneyTailors"}}
+{"@context":"https://schema.org","@type":"WebPage","name":"Crypto Market Dashboard","description":"Live crypto market data including top gainers, losers, and volume leaders.","url":"https://moneytailors.com/markets-crypto","publisher":{"@type":"Organization","name":"MoneyTailors"}}
 </script>
 <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#D4A85A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MoneyTailors">
+  <link rel="apple-touch-icon" href="images/logo-icon.png">
 </head>
 <body>
+<!-- PWA Install Bar -->
+<div id="pwa-install-bar">
+  <img src="images/logo-icon.png" alt="MoneyTailors">
+  <div class="pwa-text">
+    <strong>MoneyTailors</strong>
+    <span>Add to home screen for fast access</span>
+  </div>
+  <button class="btn-pwa" id="pwa-install-btn">Install App</button>
+  <button class="btn-pwa-close" id="pwa-install-close" aria-label="Close">&#x2715;</button>
+</div>
+<!-- iOS PWA Install Bar -->
+<div id="ios-install-bar">
+  <div class="ios-bar-top">
+    <img src="images/logo-icon.png" alt="MoneyTailors">
+    <div class="pwa-text">
+      <strong>Install MoneyTailors</strong>
+      <span>Add to your home screen for fast access</span>
+    </div>
+    <button class="ios-bar-close" id="ios-bar-close" aria-label="Close">&#x2715;</button>
+  </div>
+  <div class="ios-steps">Tap <strong>Share</strong> &#x2b06; then <strong>"Add to Home Screen"</strong> &#x2795;</div>
+</div>
 
 <div class="ticker-wrap">
   <div class="tradingview-widget-container" style="height:46px">
@@ -41,7 +72,7 @@
         {"description":"USD/SAR","proName":"FX_IDC:USDSAR"},
         {"description":"USD/PKR","proName":"FX_IDC:USDPKR"},
         {"description":"TASI","proName":"TADAWUL:TASI"},
-        {"description":"KSE-100","proName":"INDEX:KSE100"},
+        {"description":"KSE-100","proName":"PSX:KSE100"},
         {"description":"Bitcoin","proName":"BITSTAMP:BTCUSD"},
         {"description":"Ethereum","proName":"BITSTAMP:ETHUSD"},
         {"description":"Solana","proName":"CRYPTO:SOLUSD"}
@@ -297,6 +328,13 @@ function renderVolume(coins) {
 
 loadCryptoData();
 setInterval(loadCryptoData, 60000);
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(e => console.warn('SW:', e));
+  });
+}
 </script>
 </body>
 </html>

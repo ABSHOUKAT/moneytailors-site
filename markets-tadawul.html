@@ -1,25 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-97DJFXYEBT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-97DJFXYEBT');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tadawul — Saudi Stock Exchange Live | TASI, Aramco | MoneyTailors</title>
 <meta name="description" content="Live Tadawul (Saudi Exchange) data: TASI index, top movers, Aramco, SABIC, banking and energy sectors. Vision 2030 aligned coverage.">
 <meta name="keywords" content="Tadawul, TASI, Saudi stocks, Aramco, SABIC, Saudi Exchange, Vision 2030, GCC stocks, Al Rajhi">
-<link rel="canonical" href="https://www.moneytailors.com/markets-tadawul.html">
+<link rel="canonical" href="https://moneytailors.com/markets-tadawul">
 <link rel="icon" type="image/png" href="images/logo-icon.png">
 <meta property="og:title" content="Tadawul Dashboard">
 <meta property="og:description" content="Live Tadawul (Saudi Exchange) data: TASI index, top movers, Aramco, SABIC, banking and energy sectors. Vision 2030 aligned coverage.">
-<meta property="og:image" content="https://www.moneytailors.com/images/logo-full.png">
-<meta property="og:url" content="https://www.moneytailors.com/markets-tadawul.html">
+<meta property="og:image" content="https://moneytailors.com/images/logo-full.png">
+<meta property="og:url" content="https://moneytailors.com/markets-tadawul">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Tadawul Dashboard","description":"Live Tadawul (Saudi Exchange) data: TASI index, top movers, Aramco, SABIC, banking and energy sectors. Vision 2030 aligned coverage.","url":"https://www.moneytailors.com/markets-tadawul.html","publisher":{"@type":"Organization","name":"MoneyTailors"}}
+{"@context":"https://schema.org","@type":"WebPage","name":"Tadawul Dashboard","description":"Live Tadawul (Saudi Exchange) data: TASI index, top movers, Aramco, SABIC, banking and energy sectors. Vision 2030 aligned coverage.","url":"https://moneytailors.com/markets-tadawul","publisher":{"@type":"Organization","name":"MoneyTailors"}}
 </script>
 <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#D4A85A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MoneyTailors">
+  <link rel="apple-touch-icon" href="images/logo-icon.png">
 </head>
 <body>
+<!-- PWA Install Bar -->
+<div id="pwa-install-bar">
+  <img src="images/logo-icon.png" alt="MoneyTailors">
+  <div class="pwa-text">
+    <strong>MoneyTailors</strong>
+    <span>Add to home screen for fast access</span>
+  </div>
+  <button class="btn-pwa" id="pwa-install-btn">Install App</button>
+  <button class="btn-pwa-close" id="pwa-install-close" aria-label="Close">&#x2715;</button>
+</div>
+<!-- iOS PWA Install Bar -->
+<div id="ios-install-bar">
+  <div class="ios-bar-top">
+    <img src="images/logo-icon.png" alt="MoneyTailors">
+    <div class="pwa-text">
+      <strong>Install MoneyTailors</strong>
+      <span>Add to your home screen for fast access</span>
+    </div>
+    <button class="ios-bar-close" id="ios-bar-close" aria-label="Close">&#x2715;</button>
+  </div>
+  <div class="ios-steps">Tap <strong>Share</strong> &#x2b06; then <strong>"Add to Home Screen"</strong> &#x2795;</div>
+</div>
 
 <div class="ticker-wrap">
   <div class="tradingview-widget-container" style="height:46px">
@@ -41,7 +72,7 @@
         {"description":"USD/SAR","proName":"FX_IDC:USDSAR"},
         {"description":"USD/PKR","proName":"FX_IDC:USDPKR"},
         {"description":"TASI","proName":"TADAWUL:TASI"},
-        {"description":"KSE-100","proName":"INDEX:KSE100"},
+        {"description":"KSE-100","proName":"PSX:KSE100"},
         {"description":"Bitcoin","proName":"BITSTAMP:BTCUSD"},
         {"description":"Ethereum","proName":"BITSTAMP:ETHUSD"},
         {"description":"Solana","proName":"CRYPTO:SOLUSD"}
@@ -106,25 +137,167 @@
 
 <div class="page-wrap section">
 
-  <div class="tv-container" style="margin-bottom:24px">
-    <div class="tv-label">TASI Index — Live Chart</div>
-    <div class="tradingview-widget-container">
-      <div class="tradingview-widget-container__widget"></div>
-      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-      {"width":"100%","height":500,"symbol":"TADAWUL:TASI","interval":"D","theme":"dark","style":"1","locale":"en","isTransparent":true}
-      </script>
+  <!-- TASI Index Snapshot (live via TradingView scanner) -->
+  <div class="card" id="tasi-snapshot-card" style="margin-bottom:24px;padding:28px">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+      <div>
+        <div style="font-size:12px;color:var(--body);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">TASI Index — Live</div>
+        <div id="tasi-price" style="font-size:42px;font-weight:700;color:var(--heading);font-family:var(--font-h);line-height:1">—</div>
+        <div id="tasi-change" style="font-size:16px;margin-top:8px;font-family:var(--font-m)">Loading…</div>
+      </div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap">
+        <div><div style="font-size:11px;color:var(--body);text-transform:uppercase;margin-bottom:4px">Day High</div><div id="tasi-high" style="font-size:18px;color:var(--heading);font-family:var(--font-m)">—</div></div>
+        <div><div style="font-size:11px;color:var(--body);text-transform:uppercase;margin-bottom:4px">Day Low</div><div id="tasi-low" style="font-size:18px;color:var(--heading);font-family:var(--font-m)">—</div></div>
+        <div><div style="font-size:11px;color:var(--body);text-transform:uppercase;margin-bottom:4px">Updated</div><div id="tasi-updated" style="font-size:13px;color:var(--body);font-family:var(--font-m)">—</div></div>
+      </div>
     </div>
   </div>
 
-  <div class="tv-container" style="margin-bottom:24px">
-    <div class="tv-label">Tadawul Stocks — Most Capitalized</div>
-    <div class="tradingview-widget-container">
-      <div class="tradingview-widget-container__widget"></div>
-      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-screener.js" async>
-      {"width":"100%","height":550,"defaultColumn":"overview","defaultScreen":"most_capitalized","market":"saudi_arabia","showToolbar":true,"colorTheme":"dark","locale":"en","isTransparent":true}
-      </script>
+  <!-- Top Gainers / Losers / Most Active (live from scanner) -->
+  <div class="grid-2" style="margin-bottom:24px">
+    <div class="card">
+      <div class="section-label mb-16" style="color:var(--green)">▲ Tadawul Top Gainers (Today)</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px" id="tasi-gainers">
+        <thead><tr style="text-align:left;border-bottom:1px solid var(--border)"><th style="padding:8px 0">Symbol</th><th>Price (SAR)</th><th style="text-align:right">Change</th></tr></thead>
+        <tbody><tr><td colspan="3" style="padding:14px 0;color:var(--body)">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="section-label mb-16" style="color:var(--red)">▼ Tadawul Top Losers (Today)</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px" id="tasi-losers">
+        <thead><tr style="text-align:left;border-bottom:1px solid var(--border)"><th style="padding:8px 0">Symbol</th><th>Price (SAR)</th><th style="text-align:right">Change</th></tr></thead>
+        <tbody><tr><td colspan="3" style="padding:14px 0;color:var(--body)">Loading…</td></tr></tbody>
+      </table>
     </div>
   </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <div class="section-label mb-16">Tadawul Most Active (Today, by Volume)</div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px" id="tasi-active">
+      <thead><tr style="text-align:left;border-bottom:1px solid var(--border)"><th style="padding:8px 0">Symbol</th><th>Company</th><th>Price (SAR)</th><th style="text-align:right">Change</th><th style="text-align:right">Volume</th></tr></thead>
+      <tbody><tr><td colspan="5" style="padding:14px 0;color:var(--body)">Loading…</td></tr></tbody>
+    </table>
+    <div style="font-size:11px;color:var(--body);margin-top:14px">Data: TradingView Saudi Arabia exchange · Refreshes every 60 seconds</div>
+  </div>
+
+  <script>
+  // ============================================================
+  // Live Tadawul data via scanner.tradingview.com (CORS-open for moneytailors.com)
+  // ============================================================
+  const TASI_SCANNER = 'https://scanner.tradingview.com/ksa/scan';
+
+  function fmtNum(n, d=2) {
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    return Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function fmtVol(v) {
+    if (!v || isNaN(v)) return '—';
+    if (v >= 1e9) return (v/1e9).toFixed(2)+'B';
+    if (v >= 1e6) return (v/1e6).toFixed(2)+'M';
+    if (v >= 1e3) return (v/1e3).toFixed(1)+'K';
+    return Math.round(v).toString();
+  }
+
+  async function fetchTasiSnapshot() {
+    try {
+      const r = await fetch(TASI_SCANNER, {
+        method:'POST', headers:{'Content-Type':'text/plain'},
+        body: JSON.stringify({ symbols:{tickers:['TADAWUL:TASI']}, columns:['name','close','change','change_abs','high','low'] })
+      });
+      const d = await r.json();
+      const row = d?.data?.[0]?.d;
+      if (!row) throw new Error('no data');
+      const [name, close, change, changeAbs, high, low] = row;
+      const up = change >= 0;
+      document.getElementById('tasi-price').textContent = fmtNum(close, 2);
+      const cEl = document.getElementById('tasi-change');
+      cEl.style.color = up ? 'var(--green)' : 'var(--red)';
+      cEl.textContent = (up?'▲ ':'▼ ') + fmtNum(Math.abs(changeAbs),2) + '  (' + (up?'+':'') + change.toFixed(2) + '%)';
+      document.getElementById('tasi-high').textContent = fmtNum(high, 2);
+      document.getElementById('tasi-low').textContent = fmtNum(low, 2);
+      document.getElementById('tasi-updated').textContent = new Date().toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
+    } catch(e) {
+      document.getElementById('tasi-change').textContent = 'Snapshot temporarily unavailable';
+    }
+  }
+
+  async function fetchTasiMovers(sortDir, targetId) {
+    try {
+      const r = await fetch(TASI_SCANNER, {
+        method:'POST', headers:{'Content-Type':'text/plain'},
+        body: JSON.stringify({
+          filter:[
+            {left:'type', operation:'in_range', right:['stock']},
+            {left:'exchange', operation:'in_range', right:['TADAWUL']},
+            {left:'volume', operation:'greater', right:1000}
+          ],
+          options:{lang:'en'},
+          columns:['name','description','close','change','change_abs','volume'],
+          sort:{sortBy:'change', sortOrder:sortDir},
+          range:[0, 5]
+        })
+      });
+      const d = await r.json();
+      const rows = d?.data || [];
+      const tbody = document.querySelector('#'+targetId+' tbody');
+      if (!rows.length) { tbody.innerHTML = '<tr><td colspan="3" style="padding:14px 0;color:var(--body)">No data</td></tr>'; return; }
+      tbody.innerHTML = rows.map(row => {
+        const [sym, desc, close, change, changeAbs] = row.d;
+        const up = change >= 0;
+        const color = up ? 'var(--green)' : 'var(--red)';
+        return `<tr style="border-bottom:1px solid var(--border)">
+          <td style="padding:10px 0"><strong style="color:var(--primary)">${sym}</strong><div style="font-size:10px;color:var(--body);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${desc||''}</div></td>
+          <td style="font-family:var(--font-m)">${fmtNum(close,2)}</td>
+          <td style="text-align:right;font-family:var(--font-m);color:${color}">${up?'+':''}${change.toFixed(2)}%</td>
+        </tr>`;
+      }).join('');
+    } catch(e) {
+      const tbody = document.querySelector('#'+targetId+' tbody');
+      if (tbody) tbody.innerHTML = '<tr><td colspan="3" style="padding:14px 0;color:var(--body)">Temporarily unavailable</td></tr>';
+    }
+  }
+
+  async function fetchTasiMostActive() {
+    try {
+      const r = await fetch(TASI_SCANNER, {
+        method:'POST', headers:{'Content-Type':'text/plain'},
+        body: JSON.stringify({
+          filter:[{left:'type', operation:'in_range', right:['stock']},{left:'exchange', operation:'in_range', right:['TADAWUL']}],
+          options:{lang:'en'},
+          columns:['name','description','close','change','volume'],
+          sort:{sortBy:'volume', sortOrder:'desc'},
+          range:[0, 5]
+        })
+      });
+      const d = await r.json();
+      const rows = d?.data || [];
+      const tbody = document.querySelector('#tasi-active tbody');
+      tbody.innerHTML = rows.map(row => {
+        const [sym, desc, close, change, vol] = row.d;
+        const up = change >= 0;
+        return `<tr style="border-bottom:1px solid var(--border)">
+          <td style="padding:10px 0"><strong style="color:var(--primary)">${sym}</strong></td>
+          <td style="font-size:12px;color:var(--body);max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${desc||''}</td>
+          <td style="font-family:var(--font-m)">${fmtNum(close,2)}</td>
+          <td style="text-align:right;font-family:var(--font-m);color:${up?'var(--green)':'var(--red)'}">${up?'+':''}${change.toFixed(2)}%</td>
+          <td style="text-align:right;font-family:var(--font-m)">${fmtVol(vol)}</td>
+        </tr>`;
+      }).join('');
+    } catch(e) {
+      const tbody = document.querySelector('#tasi-active tbody');
+      if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="padding:14px 0;color:var(--body)">Temporarily unavailable</td></tr>';
+    }
+  }
+
+  function refreshAllTasi() {
+    fetchTasiSnapshot();
+    fetchTasiMovers('desc', 'tasi-gainers');
+    fetchTasiMovers('asc',  'tasi-losers');
+    fetchTasiMostActive();
+  }
+  refreshAllTasi();
+  setInterval(refreshAllTasi, 60000);
+  </script>
 
   <div class="grid-2">
     <div class="card">
@@ -203,5 +376,12 @@
 
 <script src="js/main.js"></script>
 <script src="js/news-ticker.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(e => console.warn('SW:', e));
+  });
+}
+</script>
 </body>
 </html>

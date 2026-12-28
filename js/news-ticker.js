@@ -46,7 +46,7 @@ async function fetchMarketaux() {
 }
 
 function ctaItem() {
-  return `<a class="ticker-news-item ticker-cta" href="newsletter.html">
+  return `<a class="ticker-news-item ticker-cta" href="/newsletter">
       <span class="ticker-cta-badge">&#9993; DAILY MARKET BRIEF</span>
       <span class="ticker-cta-text">Get tomorrow's market moves in your inbox — Subscribe free</span>
     </a>

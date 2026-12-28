@@ -1,25 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-97DJFXYEBT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-97DJFXYEBT');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PSX KSE-100 Live — Pakistan Stock Exchange | MoneyTailors</title>
 <meta name="description" content="Live Pakistan Stock Exchange (PSX) data: KSE-100 index, top gainers, losers, sector breakdown, and key stocks. Free real-time market dashboard.">
 <meta name="keywords" content="PSX, KSE-100, Pakistan Stock Exchange, Karachi stocks, OGDC, HBL, MCB, Lucky Cement, PSO, ENGRO">
-<link rel="canonical" href="https://www.moneytailors.com/markets-psx.html">
+<link rel="canonical" href="https://moneytailors.com/markets-psx">
 <link rel="icon" type="image/png" href="images/logo-icon.png">
 <meta property="og:title" content="PSX Dashboard">
 <meta property="og:description" content="Live Pakistan Stock Exchange (PSX) data: KSE-100 index, top gainers, losers, sector breakdown, and key stocks. Free real-time market dashboard.">
-<meta property="og:image" content="https://www.moneytailors.com/images/logo-full.png">
-<meta property="og:url" content="https://www.moneytailors.com/markets-psx.html">
+<meta property="og:image" content="https://moneytailors.com/images/logo-full.png">
+<meta property="og:url" content="https://moneytailors.com/markets-psx">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"PSX Dashboard","description":"Live Pakistan Stock Exchange (PSX) data: KSE-100 index, top gainers, losers, sector breakdown, and key stocks. Free real-time market dashboard.","url":"https://www.moneytailors.com/markets-psx.html","publisher":{"@type":"Organization","name":"MoneyTailors"}}
+{"@context":"https://schema.org","@type":"WebPage","name":"PSX Dashboard","description":"Live Pakistan Stock Exchange (PSX) data: KSE-100 index, top gainers, losers, sector breakdown, and key stocks. Free real-time market dashboard.","url":"https://moneytailors.com/markets-psx","publisher":{"@type":"Organization","name":"MoneyTailors"}}
 </script>
 <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#D4A85A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MoneyTailors">
+  <link rel="apple-touch-icon" href="images/logo-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the KSE-100 Index?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The KSE-100 is the benchmark stock market index of the Pakistan Stock Exchange. It tracks the top 100 companies by market capitalisation and is the primary indicator of stock market performance in Pakistan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What time does the Pakistan Stock Exchange open?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PSX opens at 09:30 AM and closes at 03:30 PM Pakistan Standard Time (UTC+5), Monday to Friday, excluding public holidays."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I track PSX top gainers and losers today?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MoneyTailors updates PSX top gainers and losers in real time during trading hours. The data shows the top-performing and worst-performing KSE-100 stocks for the current trading day along with price and percentage change."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
+<!-- PWA Install Bar -->
+<div id="pwa-install-bar">
+  <img src="images/logo-icon.png" alt="MoneyTailors">
+  <div class="pwa-text">
+    <strong>MoneyTailors</strong>
+    <span>Add to home screen for fast access</span>
+  </div>
+  <button class="btn-pwa" id="pwa-install-btn">Install App</button>
+  <button class="btn-pwa-close" id="pwa-install-close" aria-label="Close">&#x2715;</button>
+</div>
+<!-- iOS PWA Install Bar -->
+<div id="ios-install-bar">
+  <div class="ios-bar-top">
+    <img src="images/logo-icon.png" alt="MoneyTailors">
+    <div class="pwa-text">
+      <strong>Install MoneyTailors</strong>
+      <span>Add to your home screen for fast access</span>
+    </div>
+    <button class="ios-bar-close" id="ios-bar-close" aria-label="Close">&#x2715;</button>
+  </div>
+  <div class="ios-steps">Tap <strong>Share</strong> &#x2b06; then <strong>"Add to Home Screen"</strong> &#x2795;</div>
+</div>
 
 <div class="ticker-wrap">
   <div class="tradingview-widget-container" style="height:46px">
@@ -41,7 +104,7 @@
         {"description":"USD/SAR","proName":"FX_IDC:USDSAR"},
         {"description":"USD/PKR","proName":"FX_IDC:USDPKR"},
         {"description":"TASI","proName":"TADAWUL:TASI"},
-        {"description":"KSE-100","proName":"INDEX:KSE100"},
+        {"description":"KSE-100","proName":"PSX:KSE100"},
         {"description":"Bitcoin","proName":"BITSTAMP:BTCUSD"},
         {"description":"Ethereum","proName":"BITSTAMP:ETHUSD"},
         {"description":"Solana","proName":"CRYPTO:SOLUSD"}
@@ -106,25 +169,170 @@
 
 <div class="page-wrap section">
 
-  <div class="tv-container" style="margin-bottom:24px">
-    <div class="tv-label">KSE-100 — Live Chart</div>
-    <div class="tradingview-widget-container">
-      <div class="tradingview-widget-container__widget"></div>
-      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-      {"width":"100%","height":500,"symbol":"INDEX:KSE100","interval":"D","theme":"dark","style":"1","locale":"en","isTransparent":true}
-      </script>
+  <!-- KSE-100 Index Snapshot (live via TradingView scanner) -->
+  <div class="card" id="psx-snapshot-card" style="margin-bottom:24px;padding:28px">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+      <div>
+        <div style="font-size:12px;color:var(--body);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">KSE-100 Index — Live</div>
+        <div id="psx-price" style="font-size:42px;font-weight:700;color:var(--heading);font-family:var(--font-h);line-height:1">—</div>
+        <div id="psx-change" style="font-size:16px;margin-top:8px;font-family:var(--font-m)">Loading…</div>
+      </div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap">
+        <div><div style="font-size:11px;color:var(--body);text-transform:uppercase;margin-bottom:4px">Day High</div><div id="psx-high" style="font-size:18px;color:var(--heading);font-family:var(--font-m)">—</div></div>
+        <div><div style="font-size:11px;color:var(--body);text-transform:uppercase;margin-bottom:4px">Day Low</div><div id="psx-low" style="font-size:18px;color:var(--heading);font-family:var(--font-m)">—</div></div>
+        <div><div style="font-size:11px;color:var(--body);text-transform:uppercase;margin-bottom:4px">Updated</div><div id="psx-updated" style="font-size:13px;color:var(--body);font-family:var(--font-m)">—</div></div>
+      </div>
     </div>
   </div>
 
-  <div class="tv-container" style="margin-bottom:24px">
-    <div class="tv-label">PSX Stocks — Most Capitalized</div>
-    <div class="tradingview-widget-container">
-      <div class="tradingview-widget-container__widget"></div>
-      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-screener.js" async>
-      {"width":"100%","height":550,"defaultColumn":"overview","defaultScreen":"most_capitalized","market":"pakistan","showToolbar":true,"colorTheme":"dark","locale":"en","isTransparent":true}
-      </script>
+  <!-- Top Gainers / Losers / Most Active (live from scanner) -->
+  <div class="grid-2" style="margin-bottom:24px">
+    <div class="card">
+      <div class="section-label mb-16" style="color:var(--green)">▲ PSX Top Gainers (Today)</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px" id="psx-gainers">
+        <thead><tr style="text-align:left;border-bottom:1px solid var(--border)"><th style="padding:8px 0">Symbol</th><th>Price (PKR)</th><th style="text-align:right">Change</th></tr></thead>
+        <tbody><tr><td colspan="3" style="padding:14px 0;color:var(--body)">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="section-label mb-16" style="color:var(--red)">▼ PSX Top Losers (Today)</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px" id="psx-losers">
+        <thead><tr style="text-align:left;border-bottom:1px solid var(--border)"><th style="padding:8px 0">Symbol</th><th>Price (PKR)</th><th style="text-align:right">Change</th></tr></thead>
+        <tbody><tr><td colspan="3" style="padding:14px 0;color:var(--body)">Loading…</td></tr></tbody>
+      </table>
     </div>
   </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <div class="section-label mb-16">PSX Most Active (Today, by Volume)</div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px" id="psx-active">
+      <thead><tr style="text-align:left;border-bottom:1px solid var(--border)"><th style="padding:8px 0">Symbol</th><th>Company</th><th>Price (PKR)</th><th style="text-align:right">Change</th><th style="text-align:right">Volume</th></tr></thead>
+      <tbody><tr><td colspan="5" style="padding:14px 0;color:var(--body)">Loading…</td></tr></tbody>
+    </table>
+    <div style="font-size:11px;color:var(--body);margin-top:14px">Data: TradingView Pakistan exchange · Refreshes every 60 seconds</div>
+  </div>
+
+  <script>
+  // ============================================================
+  // Live PSX data via scanner.tradingview.com (CORS-open for moneytailors.com)
+  // ============================================================
+  const PSX_SCANNER = 'https://scanner.tradingview.com/pakistan/scan';
+
+  function fmtNum(n, d=2) {
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    return Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function fmtVol(v) {
+    if (!v || isNaN(v)) return '—';
+    if (v >= 1e9) return (v/1e9).toFixed(2)+'B';
+    if (v >= 1e6) return (v/1e6).toFixed(2)+'M';
+    if (v >= 1e3) return (v/1e3).toFixed(1)+'K';
+    return Math.round(v).toString();
+  }
+
+  async function fetchPsxSnapshot() {
+    try {
+      const r = await fetch(PSX_SCANNER, {
+        method: 'POST',
+        headers: {'Content-Type':'text/plain'},
+        body: JSON.stringify({ symbols:{tickers:['PSX:KSE100']}, columns:['name','close','change','change_abs','high','low'] })
+      });
+      const d = await r.json();
+      const row = d?.data?.[0]?.d;
+      if (!row) throw new Error('no data');
+      const [name, close, change, changeAbs, high, low] = row;
+      const up = change >= 0;
+      document.getElementById('psx-price').textContent = fmtNum(close, 2);
+      const changeEl = document.getElementById('psx-change');
+      changeEl.style.color = up ? 'var(--green)' : 'var(--red)';
+      changeEl.textContent = (up?'▲ ':'▼ ') + fmtNum(Math.abs(changeAbs),2) + '  (' + (up?'+':'') + change.toFixed(2) + '%)';
+      document.getElementById('psx-high').textContent = fmtNum(high, 2);
+      document.getElementById('psx-low').textContent = fmtNum(low, 2);
+      document.getElementById('psx-updated').textContent = new Date().toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
+    } catch(e) {
+      document.getElementById('psx-change').textContent = 'Snapshot temporarily unavailable';
+    }
+  }
+
+  async function fetchPsxMovers(sortDir, targetId) {
+    try {
+      const r = await fetch(PSX_SCANNER, {
+        method: 'POST',
+        headers: {'Content-Type':'text/plain'},
+        body: JSON.stringify({
+          filter:[
+            {left:'type', operation:'in_range', right:['stock']},
+            {left:'exchange', operation:'in_range', right:['PSX']},
+            {left:'volume', operation:'greater', right:1000}
+          ],
+          options:{lang:'en'},
+          columns:['name','description','close','change','change_abs','volume'],
+          sort:{sortBy:'change', sortOrder:sortDir},
+          range:[0, 5]
+        })
+      });
+      const d = await r.json();
+      const rows = d?.data || [];
+      const tbody = document.querySelector('#'+targetId+' tbody');
+      if (!rows.length) { tbody.innerHTML = '<tr><td colspan="3" style="padding:14px 0;color:var(--body)">No data</td></tr>'; return; }
+      tbody.innerHTML = rows.map(row => {
+        const [sym, desc, close, change, changeAbs] = row.d;
+        const up = change >= 0;
+        const color = up ? 'var(--green)' : 'var(--red)';
+        return `<tr style="border-bottom:1px solid var(--border)">
+          <td style="padding:10px 0"><strong style="color:var(--primary)">${sym}</strong><div style="font-size:10px;color:var(--body);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${desc||''}</div></td>
+          <td style="font-family:var(--font-m)">${fmtNum(close,2)}</td>
+          <td style="text-align:right;font-family:var(--font-m);color:${color}">${up?'+':''}${change.toFixed(2)}%</td>
+        </tr>`;
+      }).join('');
+    } catch(e) {
+      const tbody = document.querySelector('#'+targetId+' tbody');
+      if (tbody) tbody.innerHTML = '<tr><td colspan="3" style="padding:14px 0;color:var(--body)">Temporarily unavailable</td></tr>';
+    }
+  }
+
+  async function fetchPsxMostActive() {
+    try {
+      const r = await fetch(PSX_SCANNER, {
+        method: 'POST',
+        headers: {'Content-Type':'text/plain'},
+        body: JSON.stringify({
+          filter:[{left:'type', operation:'in_range', right:['stock']},{left:'exchange', operation:'in_range', right:['PSX']}],
+          options:{lang:'en'},
+          columns:['name','description','close','change','volume'],
+          sort:{sortBy:'volume', sortOrder:'desc'},
+          range:[0, 5]
+        })
+      });
+      const d = await r.json();
+      const rows = d?.data || [];
+      const tbody = document.querySelector('#psx-active tbody');
+      tbody.innerHTML = rows.map(row => {
+        const [sym, desc, close, change, vol] = row.d;
+        const up = change >= 0;
+        return `<tr style="border-bottom:1px solid var(--border)">
+          <td style="padding:10px 0"><strong style="color:var(--primary)">${sym}</strong></td>
+          <td style="font-size:12px;color:var(--body);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${desc||''}</td>
+          <td style="font-family:var(--font-m)">${fmtNum(close,2)}</td>
+          <td style="text-align:right;font-family:var(--font-m);color:${up?'var(--green)':'var(--red)'}">${up?'+':''}${change.toFixed(2)}%</td>
+          <td style="text-align:right;font-family:var(--font-m)">${fmtVol(vol)}</td>
+        </tr>`;
+      }).join('');
+    } catch(e) {
+      const tbody = document.querySelector('#psx-active tbody');
+      if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="padding:14px 0;color:var(--body)">Temporarily unavailable</td></tr>';
+    }
+  }
+
+  function refreshAllPsx() {
+    fetchPsxSnapshot();
+    fetchPsxMovers('desc', 'psx-gainers');
+    fetchPsxMovers('asc',  'psx-losers');
+    fetchPsxMostActive();
+  }
+  refreshAllPsx();
+  setInterval(refreshAllPsx, 60000); // refresh every 60s
+  </script>
 
   <div class="grid-2">
     <div class="card">
@@ -147,6 +355,53 @@
   </div>
 
 </div>
+
+
+<!-- SEO Content Block -->
+<div class="page-wrap section" style="padding-top:0">
+  <div class="seo-content">
+    <h2>Pakistan Stock Exchange (PSX) — KSE-100 Live Data</h2>
+    <p>The Pakistan Stock Exchange (PSX) is Pakistan's primary stock exchange, headquartered in Karachi. The KSE-100 Index is the benchmark index tracking the 100 largest companies by market capitalisation listed on PSX. It covers major sectors including cement, banking, oil and gas, fertiliser, and textiles.</p>
+
+    <h2>How to Read the KSE-100 Index</h2>
+    <p>The KSE-100 Index value represents the weighted market capitalisation of its 100 constituent stocks. A rising index indicates net buying pressure and positive investor sentiment across the market. The daily high and low show the intraday trading range. Top gainers are stocks with the highest percentage price increase on that trading day, while top losers are those with the steepest declines.</p>
+
+    <h2>PSX Trading Hours</h2>
+    <p>PSX operates Monday to Friday. The regular trading session runs from 09:30 AM to 03:30 PM Pakistan Standard Time (PST), which is UTC+5. Pre-market activity begins at 09:15 AM. The exchange is closed on Pakistani public holidays.</p>
+
+    <h2>Key PSX Sectors</h2>
+    <p>The KSE-100 is dominated by several major sectors. Banking and financial services typically account for the largest weight, followed by oil and gas exploration companies, fertiliser manufacturers, cement producers, and power generation firms. Sector performance on this page shows how each industry group is trading relative to the previous close.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <div itemscope itemtype="https://schema.org/FAQPage">
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <h3 itemprop="name">What is the KSE-100 Index?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">The KSE-100 is the benchmark stock market index of the Pakistan Stock Exchange. It tracks the top 100 companies listed on PSX by market capitalisation and is the primary indicator of stock market performance in Pakistan.</p>
+        </div>
+      </div>
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <h3 itemprop="name">What time does the Pakistan Stock Exchange open?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">PSX opens at 09:30 AM and closes at 03:30 PM Pakistan Standard Time (PST / UTC+5), Monday to Friday, excluding public holidays.</p>
+        </div>
+      </div>
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <h3 itemprop="name">How can I track PSX top gainers and losers today?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">MoneyTailors updates PSX top gainers and losers in real time during trading hours. The table above shows the top-performing and worst-performing KSE-100 stocks for the current trading day along with price and percentage change.</p>
+        </div>
+      </div>
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <h3 itemprop="name">Is PSX data on MoneyTailors free?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">Yes. All PSX market data on MoneyTailors is completely free with no registration required.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- End SEO Content Block -->
 
 <footer class="footer">
   <div class="footer-grid">
@@ -204,5 +459,12 @@
 
 <script src="js/main.js"></script>
 <script src="js/news-ticker.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(e => console.warn('SW:', e));
+  });
+}
+</script>
 </body>
 </html>
